@@ -1,23 +1,56 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { nearbyLabel, nearestProjects, projects } from "../data/projects";
+import { projectKind, projects, type Project } from "../data/projects";
 import { aboutLong, aboutPoints, services, site, stack } from "../data/site";
 
-const storageKey = "portfolio-selected";
+const selectionKey = "portfolio-selected";
+const filterKey = "portfolio-filter";
+
+const kinds = ["Бот", "Бекенд", "Админ-панель", "Система"] as const;
+const kindTitles: Record<(typeof kinds)[number], string> = {
+  Бот: "Боты",
+  Бекенд: "Бекенд",
+  "Админ-панель": "Админ-панели",
+  Система: "Системы",
+};
 
 function readSelection(): string {
-  const saved = sessionStorage.getItem(storageKey);
+  const saved = sessionStorage.getItem(selectionKey);
   if (saved && projects.some((project) => project.slug === saved)) {
     return saved;
   }
   return "volleyball";
 }
 
+function readFilter(): string {
+  const saved = sessionStorage.getItem(filterKey);
+  if (saved === "all" || kinds.includes(saved as (typeof kinds)[number])) {
+    return saved ?? "all";
+  }
+  return "all";
+}
+
+function grouped(list: Project[]) {
+  return kinds
+    .map((kind) => ({
+      kind,
+      title: kindTitles[kind],
+      items: list.filter((project) => projectKind(project) === kind),
+    }))
+    .filter((group) => group.items.length > 0);
+}
+
 export function HomePage() {
   const [selectedSlug, setSelectedSlug] = useState(readSelection);
-  const selected = projects.find((project) => project.slug === selectedSlug) ?? projects[1];
-  const nearest = nearestProjects(selected.slug);
+  const [filter, setFilter] = useState(readFilter);
   const location = useLocation();
+
+  const visible = useMemo(
+    () => (filter === "all" ? projects : projects.filter((project) => projectKind(project) === filter)),
+    [filter],
+  );
+  const selected = visible.find((project) => project.slug === selectedSlug) ?? visible[0] ?? projects[1];
+  const groups = grouped(visible);
 
   useLayoutEffect(() => {
     let settleUntil = 0;
@@ -61,87 +94,99 @@ export function HomePage() {
 
   const chooseProject = (slug: string) => {
     setSelectedSlug(slug);
-    sessionStorage.setItem(storageKey, slug);
+    sessionStorage.setItem(selectionKey, slug);
+    document.getElementById("open-issue")?.scrollIntoView({ block: "nearest", behavior: "auto" });
+  };
+
+  const chooseFilter = (next: string) => {
+    setFilter(next);
+    sessionStorage.setItem(filterKey, next);
+    const nextVisible = next === "all" ? projects : projects.filter((project) => projectKind(project) === next);
+    if (!nextVisible.some((project) => project.slug === selectedSlug) && nextVisible[0]) {
+      chooseProject(nextVisible[0].slug);
+    }
   };
 
   const moveSelection = (direction: 1 | -1) => {
     const focusedId = document.activeElement instanceof HTMLElement ? document.activeElement.id : "";
     const focusedSlug = focusedId.startsWith("work-") ? focusedId.slice("work-".length) : selected.slug;
-    const index = projects.findIndex((project) => project.slug === focusedSlug);
-    const next = projects[(index + direction + projects.length) % projects.length];
+    const index = visible.findIndex((project) => project.slug === focusedSlug);
+    const next = visible[(index + direction + visible.length) % visible.length];
     chooseProject(next.slug);
     document.getElementById(`work-${next.slug}`)?.focus({ preventScroll: true });
   };
 
   return (
     <main className="home-page">
-      <section className="opening" aria-labelledby="hero-title">
+      <section className="intro" aria-labelledby="hero-title">
         <h1 id="hero-title">{site.role}</h1>
-        <p className="lead">{aboutPoints[2]}</p>
-        <a className="button" href={site.telegramHref}>
-          Написать в Telegram
-        </a>
+        <p>{aboutPoints[2]}</p>
+      </section>
 
-        <div className="opening-field">
-          <article className="record" aria-live="polite">
-            <h2>{selected.name}</h2>
-            <p className="record-brief">{selected.brief}</p>
-            <p>{selected.summary}</p>
-            <ul>
-              {selected.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-            <Link className="text-link" to={`/projects/${selected.slug}`}>
+      <section className="catalog" id="works" aria-labelledby="works-title">
+        <div className="catalog-bar">
+          <h2 id="works-title">Работы</h2>
+          <div className="filters" role="group" aria-label="Вид работы">
+            <button type="button" aria-pressed={filter === "all"} onClick={() => chooseFilter("all")}>
+              Все
+            </button>
+            {kinds.map((kind) => (
+              <button key={kind} type="button" aria-pressed={filter === kind} onClick={() => chooseFilter(kind)}>
+                {kindTitles[kind]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <article className="issue" id="open-issue" aria-live="polite">
+          <p className="issue-kind">{projectKind(selected)}</p>
+          <h3>{selected.name}</h3>
+          <p className="issue-brief">{selected.brief}</p>
+          <p>{selected.summary}</p>
+          <div className="issue-actions">
+            <Link className="button" to={`/projects/${selected.slug}`}>
               Открыть проект
             </Link>
-            <div className="nearest">
-              <p>{nearbyLabel(selected)}</p>
-              <ul>
-                {nearest.map((project) => (
-                  <li key={project.slug}>
-                    <button type="button" onClick={() => chooseProject(project.slug)}>
-                      {project.name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
+            <a className="text-link" href={site.telegramHref}>
+              Написать в Telegram
+            </a>
+          </div>
+        </article>
 
-          <div className="name-field" id="works">
-            <h2>Работы</h2>
-            <p>{projects.length} проектов. Имя открывает запись.</p>
-            <ul
-              onKeyDown={(event) => {
-                if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-                  event.preventDefault();
-                  moveSelection(1);
-                }
-                if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-                  event.preventDefault();
-                  moveSelection(-1);
-                }
-              }}
-            >
-              {projects.map((project) => {
-                const current = project.slug === selected.slug;
-                return (
+        <div
+          className="slips"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+              event.preventDefault();
+              moveSelection(1);
+            }
+            if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+              event.preventDefault();
+              moveSelection(-1);
+            }
+          }}
+        >
+          {groups.map((group) => (
+            <section className="slip-group" key={group.kind} aria-label={group.title}>
+              {filter === "all" ? <h3>{group.title}</h3> : null}
+              <ul>
+                {group.items.map((project) => (
                   <li key={project.slug}>
                     <button
                       id={`work-${project.slug}`}
                       type="button"
-                      className={current ? "is-current" : undefined}
-                      aria-pressed={current}
+                      className={project.slug === selected.slug ? "is-current" : undefined}
+                      aria-pressed={project.slug === selected.slug}
                       onClick={() => chooseProject(project.slug)}
                     >
-                      {project.name}
+                      <span className="slip-name">{project.name}</span>
+                      <span className="slip-brief">{project.brief}</span>
                     </button>
                   </li>
-                );
-              })}
-            </ul>
-          </div>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </section>
 
