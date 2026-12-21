@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 145" fill="none">
+  <defs>
+    <linearGradient id="trail" x1="0" x2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5096ef" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5096ef"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="260" y1="79" x2="351" y2="3" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#83c4ff"/>
+      <stop offset=".6" stop-color="#438fff"/>
+      <stop offset="1" stop-color="#86c9ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="292" y1="84" x2="353" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#236ada"/>
+      <stop offset="1" stop-color="#074aaa"/>
+    </linearGradient>
+    <linearGradient id="front" x1="320" y1="95" x2="355" y2="11" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3187f8"/>
+      <stop offset="1" stop-color="#86caff"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 89C63 30 130 134 175 98 208 72 179 39 160 58 130 88 191 158 278 90" stroke="url(#trail)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 9"/>
+  <path d="m291 67 4 36 23-27 47-69z" fill="url(#fold)"/>
+  <path d="m295 103 24-22-12-6z" fill="#6daafc"/>
+  <path d="M365 7 245 52q-5 2 1 4l45 11z" fill="url(#wing)"/>
+  <path d="m365 7-58 68 29 24q4 3 5-2z" fill="url(#front)"/>
+  <path d="m365 7-74 60 2.5 21-1-20zM365 7l-58 68 19 15-17-15z" fill="#fff" fill-opacity=".65"/>
+</svg>
