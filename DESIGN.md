@@ -1,50 +1,42 @@
-# Design
+# Design — Editorial Magazine Variant
 
 ## Direction contract
 
-THESIS: The first screen is a dense catalog of all 15 works, grouped by the kind of job a client remembers. Choosing a slip opens that issue in place, and the other slips stay on screen. It refuses the green field, the contents page, the split hero, and a photo grid of generic covers.
+THESIS: The portfolio reads like a contemporary independent print magazine (*The Blueprint*, *Strelka Press*, *Apartamento*) built as an asymmetric editorial story of Artem Kolpakov's 15 works — never equal boxed cards, never a dense slip catalog, and never a sterile minimal page. Large sculpted Cyrillic display typography, generous breathing room, short captions, and committed paper-stock shifts turn 15 technical works into a paced editorial sequence.
 
-OWN-WORLD: Cool carbon sheet `#d5dde6`, ink `#1b2430`, open slip `#f3f6f8`. Type is Figtree. Each slip carries the project name, its kind, and its brief. The open issue is an ink block. No cover tiles, no logo row, no giant empty field.
+OWN-WORLD: Uncoated stone paper `#F3EFE9`, lithographic ink `#18171C`, signature cobalt editorial spreads `#1A2BB8` (cover feature and back cover), warm linen insert `#E7E1D6` (services and bio), and deep plum-ink spread `#1C1726` (real dark-mode Telegram screens). Display type is `Brygada 1918 Variable` (Cyrillic); body and UI captions are `Onest Variable`. Soft rounded plates (`24px`) and tactile pill actions (`999px`) replace sharp rectangular boxes.
 
-STORY: A client sees who Artem is, scans many named projects at once, narrows them by bots, backends, panels, or systems, opens one record, and writes on Telegram or by email.
+STORY: A visitor opens a confident magazine cover showing who Artem is and his flagship e-commerce backend (Casher), scrolls into live uncropped Telegram proof (Volleyball), reads asymmetric brand stories (KROK, MTS, SBER, Dreamers), pauses on a warm linen insert for services, experience, and stack, scans the remaining projects in a spacious filterable issue index, and writes directly on Telegram (`t.me/artem_kolpakov`) or by email (`temakolpakov@gmail.com`).
 
-FIRST VIEWPORT: A compact mast holds the name, section links, and Telegram. Under it, the role and one sentence. Kind filters sit on one line. The open issue «Запись на волейбол» is a short ink band with its brief and a link. The catalog of the other works fills the rest of the screen as tight slips. The first screen carries no photographs.
+FIRST VIEWPORT: Airy sticky masthead (`Артём Колпаков`, four section links, pill `Telegram`). Giant asymmetric Cyrillic display headline (`Backend на Python и Telegram-боты`) spanning columns 1–10. Below left: concise 2-line caption + cobalt pill CTA `Написать в Telegram` + `Читать выпуск`. Below right: floating signature cobalt feature plate for «Интернет-магазин Casher».
 
-FORM: Edition, Taste Skill seed 1859342270, print guide. The three-column opening with a large empty archive was ruled out because the brief asks for many projects and little empty space. Figtree stays: the shipped file draws Cyrillic. Impeccable concept-seed did not roll: it stopped on a telemetry question that was not answered for the user. seed: none (unavailable).
+FORM: Independent print magazine with asymmetric 12-column spreads, staggered vertical offsets, and full-bleed color signatures. Informed by Taste Skill `sentence` / `type` / `print` notes, Impeccable craft floor (no eyebrows, no section numbers, no uppercase mono labels, no card grids), and Emil Kowalski's motion grammar.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+FINISH: unreviewed and undocumented is unfinished; this build ends with browser verification at desktop and mobile viewports and all four required screenshots saved to the project store.
 
 ## World
 
-A client reads this on a laptop or a phone in ordinary daylight, looking for a job that already exists, then writes. The page is a carbon catalog sheet: cool grey ground, dark ink, and one open issue.
-
-Physical scene: daylight, a phone or a laptop, a decision to write.
+Daylight reading on a laptop or phone: a client opens an issue about one backend engineer, sees real proof and brand scope without cognitive overload, and writes in one click.
 
 ## Colors
 
-- Carbon sheet `#d5dde6` carries the catalog and the reading bands.
-- Ink `#1b2430` carries text, the mast rule, and the open issue.
-- Open slip `#f3f6f8` is the text on the ink issue and the fill of the write action on ink.
-- Kind labels and briefs stay in ink. Secondary lines use the same ink, not gray.
+- Stone paper `#F3EFE9` — primary editorial ground.
+- Litho ink `#18171C` — primary display and body text (`15.8:1` on stone).
+- Muted graphite-plum `#4F4B58` — short captions and quiet metadata (`7.4:1` on stone).
+- Signature cobalt `#1A2BB8` — cover feature plate, back-cover contact spread, and interactive links, paired with `#F5F2EC` text (`10:1`) and `#D8DFFF` tinted captions (`8.3:1`).
+- Warm linen `#E7E1D6` — tinted paper insert for services, bio, and stack.
+- Deep plum-ink `#1C1726` — dark editorial spread hosting uncropped dark-mode Telegram screenshots, paired with `#F3EFE9` text (`15.4:1`) and `#D2CADF` captions (`10.8:1`).
 
 ## Typography
 
-Figtree for every role, weight 560 on names, tracking -0.015em on the open issue title. The public copy is Russian, and the shipped Figtree file draws those letters.
-
-The open project name is the largest type in the catalog. Slip names stay close to reading size so many works fit. No uppercase labels, no section numbers.
-
-## Layout
-
-The mast is one short row. The catalog is the page. Slips sit in three columns on a wide screen, two on a narrow one, and one on a phone. Each slip shows the name, the kind, and the brief. A kind filter hides the other groups and keeps the current choice if it still matches.
-
-A project page keeps the mast, then the record, its features, and the same dense catalog of the other works. Volleyball is the only project that shows images: the two Telegram screens, whole, at their own proportion.
-
-On a phone the open issue stays above the slips. The menu folds behind «Меню».
+- Display (`Brygada 1918 Variable`, self-hosted Cyrillic): weights 430–460, tight display tracking `-0.028em` to `-0.015em`, `text-wrap: balance`.
+- Body & controls (`Onest Variable`, self-hosted Cyrillic): weights 400–550, calm reading measure (`38ch–52ch`), `tabular-nums`.
+- Zero eyebrows/kickers above headings, zero section numbers (`01/02`), zero uppercase mono labels.
 
 ## Motion
 
-Choosing a slip or a filter replaces the issue immediately. Keyboard selection does not animate. Press scales a control to 0.97. Hover styles only on fine pointers. Reduced motion changes nothing further, because selection does not move.
-
-## Do not
-
-No green field, no contents sheet, no split hero, no pale editorial ground, no cover gallery, no invented project facts, no logo row. Do not crop the volleyball screens.
+- Custom easing `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`.
+- Explicit property transitions only (never `transition: all`).
+- Tactile press `scale(0.97)` on `:active` (120–140ms).
+- Hover motions gated behind `@media (hover: hover) and (pointer: fine)`.
+- Full `prefers-reduced-motion: reduce` support.

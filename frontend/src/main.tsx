@@ -1,3 +1,5 @@
+import "@fontsource-variable/brygada-1918";
+import "@fontsource-variable/onest";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";

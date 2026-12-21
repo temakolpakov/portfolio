@@ -5,26 +5,38 @@ import { SiteHeader } from "./components/SiteHeader";
 import { HomePage } from "./pages/HomePage";
 import { ProjectPage } from "./pages/ProjectPage";
 
-function ScrollToTop() {
+function ScrollManager() {
   const { pathname, hash } = useLocation();
 
-  const resetScroll = () => {
+  useLayoutEffect(() => {
     if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ block: "start", behavior: "auto" });
+      }
       return;
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  };
+  }, [pathname, hash]);
 
-  useLayoutEffect(resetScroll, [pathname, hash]);
-  useEffect(resetScroll, [pathname, hash]);
+  useEffect(() => {
+    if (!hash) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ block: "start", behavior: "auto" });
+      }
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hash]);
 
   return null;
 }
 
 export default function App() {
   return (
-    <div className="page">
-      <ScrollToTop />
+    <div id="top" className="issue-shell">
+      <ScrollManager />
       <SiteHeader />
       <Routes>
         <Route path="/" element={<HomePage />} />

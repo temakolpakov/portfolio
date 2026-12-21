@@ -1,50 +1,97 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { site } from "../data/site";
 
-const links = [
-  { href: "/#works", label: "Работы" },
+const navLinks = [
+  { href: "/#stories", label: "Истории" },
   { href: "/#services", label: "Услуги" },
-  { href: "/#about", label: "Обо мне" },
-  { href: "/#contact", label: "Связаться" },
+  { href: "/#about", label: "О себе" },
+  { href: "/#contact", label: "Контакты" },
 ];
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false);
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const location = useLocation();
+  const routeKey = `${location.pathname}${location.hash}`;
+  const open = openKey === routeKey;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenKey(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const closeMenu = () => setOpenKey(null);
+  const toggleMenu = () => setOpenKey((current) => (current === routeKey ? null : routeKey));
 
   return (
-    <header className="mast">
-      <Link className="mast-name" to="/" onClick={() => setOpen(false)}>
-        {site.name}
-      </Link>
-      <nav className="mast-links" aria-label="Разделы">
-        {links.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
+    <header className="masthead">
+      <div className="masthead-inner">
+        <Link className="masthead-brand" to="/" onClick={closeMenu}>
+          {site.name}
+        </Link>
+
+        <nav className="masthead-nav" aria-label="Разделы">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className="masthead-link">
+              {link.label}
+            </a>
+          ))}
+          <a
+            className="pill pill-ink pill-sm"
+            href={site.telegramHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Telegram
           </a>
-        ))}
-        <a className="mast-write" href={site.telegramHref}>
-          Telegram
-        </a>
-      </nav>
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-expanded={open}
-        aria-controls="site-menu"
-        onClick={() => setOpen((value) => !value)}
+        </nav>
+
+        <button
+          className="masthead-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={toggleMenu}
+        >
+          {open ? "Закрыть" : "Меню"}
+        </button>
+      </div>
+
+      <nav
+        id="mobile-nav"
+        className={open ? "mobile-drawer is-open" : "mobile-drawer"}
+        aria-label="Мобильная навигация"
+        aria-hidden={!open}
       >
-        {open ? "Закрыть" : "Меню"}
-      </button>
-      <nav id="site-menu" className={open ? "mast-menu is-open" : "mast-menu"} aria-label="Разделы">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            {link.label}
+        <div className="mobile-drawer-inner">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="mobile-drawer-link"
+              tabIndex={open ? 0 : -1}
+              onClick={closeMenu}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            className="pill pill-cobalt"
+            href={site.telegramHref}
+            target="_blank"
+            rel="noreferrer"
+            tabIndex={open ? 0 : -1}
+            onClick={closeMenu}
+          >
+            Написать в Telegram
           </a>
-        ))}
-        <a href={site.telegramHref} onClick={() => setOpen(false)}>
-          Написать в Telegram
-        </a>
+        </div>
       </nav>
     </header>
   );

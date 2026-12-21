@@ -1,4 +1,4 @@
-# Портфолио Артёма Колпакова
+# Портфолио Артёма Колпакова — журнальный вариант
 
 Публичный сайт — статическое приложение в `frontend/`. Оно не обращается к Python-бэкенду и к PostgreSQL.
 
@@ -12,6 +12,8 @@ npm ci
 npm run dev
 ```
 
+Сервер разработки и предпросмотра запускается на [http://localhost:8082](http://localhost:8082).
+
 Сборка: `npm run build`. Просмотр сборки: `npm run preview`.
 
 ## Docker
@@ -20,4 +22,4 @@ npm run dev
 docker compose up --build
 ```
 
-Сайт открывается на [http://localhost:8080](http://localhost:8080).
+Сайт открывается на [http://localhost:8082](http://localhost:8082).
