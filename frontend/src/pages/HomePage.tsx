@@ -1,272 +1,168 @@
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { projectKind, projects, type Project } from "../data/projects";
-import { aboutLong, aboutPoints, services, site, stack } from "../data/site";
+import { Disc } from "../components/Disc";
+import { Trail } from "../components/Trail";
+import { stones } from "../data/path";
+import { projectKind, projectShots } from "../data/projects";
+import { aboutPoints, services, site } from "../data/site";
 
-const selectionKey = "portfolio-selected";
-const filterKey = "portfolio-filter";
-
-const kinds = ["Бот", "Бекенд", "Админ-панель", "Система"] as const;
-const kindTitles: Record<(typeof kinds)[number], string> = {
-  Бот: "Боты",
-  Бекенд: "Бекенд",
-  "Админ-панель": "Админ-панели",
-  Система: "Системы",
-};
-
-function readSelection(): string {
-  const saved = sessionStorage.getItem(selectionKey);
-  if (saved && projects.some((project) => project.slug === saved)) {
-    return saved;
-  }
-  return "volleyball";
-}
-
-function readFilter(): string {
-  const saved = sessionStorage.getItem(filterKey);
-  if (saved === "all" || kinds.includes(saved as (typeof kinds)[number])) {
-    return saved ?? "all";
-  }
-  return "all";
-}
-
-function grouped(list: Project[]) {
-  return kinds
-    .map((kind) => ({
-      kind,
-      title: kindTitles[kind],
-      items: list.filter((project) => projectKind(project) === kind),
-    }))
-    .filter((group) => group.items.length > 0);
-}
-
-export function HomePage() {
-  const [selectedSlug, setSelectedSlug] = useState(readSelection);
-  const [filter, setFilter] = useState(readFilter);
-  const location = useLocation();
-
-  const visible = useMemo(
-    () => (filter === "all" ? projects : projects.filter((project) => projectKind(project) === filter)),
-    [filter],
-  );
-  const selected = visible.find((project) => project.slug === selectedSlug) ?? visible[0] ?? projects[1];
-  const groups = grouped(visible);
+function useHashLanding() {
+  const { hash, pathname } = useLocation();
 
   useLayoutEffect(() => {
-    let settleUntil = 0;
-
-    const scrollToHash = () => {
-      const id = window.location.hash.replace(/^#/, "");
-      if (!id) {
+    const id = decodeURIComponent(hash.replace(/^#/, ""));
+    if (!id) {
+      return;
+    }
+    const land = () => {
+      const target = document.getElementById(id);
+      if (!target) {
         return;
       }
-      document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "auto" });
+      const block = target.classList.contains("step") ? "center" : "start";
+      target.scrollIntoView({ block, behavior: "auto" });
     };
+    land();
+    const frame = requestAnimationFrame(land);
+    return () => cancelAnimationFrame(frame);
+  }, [hash, pathname]);
+}
 
-    const settle = () => {
-      settleUntil = Date.now() + 2000;
-      scrollToHash();
-    };
-
-    const onAssetReady = () => {
-      if (Date.now() <= settleUntil) {
-        scrollToHash();
-      }
-    };
-
-    settle();
-    window.addEventListener("hashchange", settle);
-
-    const pending = Array.from(document.images).filter((image) => !image.complete);
-    pending.forEach((image) => {
-      image.addEventListener("load", onAssetReady);
-      image.addEventListener("error", onAssetReady);
-    });
-
-    return () => {
-      window.removeEventListener("hashchange", settle);
-      pending.forEach((image) => {
-        image.removeEventListener("load", onAssetReady);
-        image.removeEventListener("error", onAssetReady);
-      });
-    };
-  }, [location.hash, location.pathname]);
-
-  const chooseProject = (slug: string) => {
-    setSelectedSlug(slug);
-    sessionStorage.setItem(selectionKey, slug);
-    document.getElementById("open-issue")?.scrollIntoView({ block: "nearest", behavior: "auto" });
-  };
-
-  const chooseFilter = (next: string) => {
-    setFilter(next);
-    sessionStorage.setItem(filterKey, next);
-    const nextVisible = next === "all" ? projects : projects.filter((project) => projectKind(project) === next);
-    if (!nextVisible.some((project) => project.slug === selectedSlug) && nextVisible[0]) {
-      chooseProject(nextVisible[0].slug);
+function useReveal(element: HTMLElement | null) {
+  useEffect(() => {
+    if (!element || !document.documentElement.classList.contains("motion")) {
+      return;
     }
-  };
+    const steps = Array.from(element.querySelectorAll<HTMLElement>(".step"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    steps.forEach((step) => {
+      const rect = step.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        step.classList.add("is-in");
+      } else {
+        observer.observe(step);
+      }
+    });
+    return () => observer.disconnect();
+  }, [element]);
+}
 
-  const moveSelection = (direction: 1 | -1) => {
-    const focusedId = document.activeElement instanceof HTMLElement ? document.activeElement.id : "";
-    const focusedSlug = focusedId.startsWith("work-") ? focusedId.slice("work-".length) : selected.slug;
-    const index = visible.findIndex((project) => project.slug === focusedSlug);
-    const next = visible[(index + direction + visible.length) % visible.length];
-    chooseProject(next.slug);
-    document.getElementById(`work-${next.slug}`)?.focus({ preventScroll: true });
-  };
+const experience = "Опыт — 6 лет, более 50 проектов";
+
+export function HomePage() {
+  const [journey, setJourney] = useState<HTMLDivElement | null>(null);
+  useHashLanding();
+  useReveal(journey);
 
   return (
-    <main className="home-page">
-      <section className="intro" aria-labelledby="hero-title">
-        <h1 id="hero-title">{site.role}</h1>
-        <p>{aboutPoints[2]}</p>
-      </section>
+    <main className="home">
+      <div className="journey" ref={setJourney}>
+        <Trail host={journey} />
 
-      <section className="catalog" id="works" aria-labelledby="works-title">
-        <div className="catalog-bar">
-          <h2 id="works-title">Работы</h2>
-          <div className="filters" role="group" aria-label="Вид работы">
-            <button type="button" aria-pressed={filter === "all"} onClick={() => chooseFilter("all")}>
-              Все
-            </button>
-            {kinds.map((kind) => (
-              <button key={kind} type="button" aria-pressed={filter === kind} onClick={() => chooseFilter(kind)}>
-                {kindTitles[kind]}
-              </button>
-            ))}
-          </div>
-        </div>
+        <section className="opening" aria-labelledby="hero-title">
+          <h1 id="hero-title" className="opening-name">
+            Артём
+            <br />
+            Колпаков
+            <span className="trail-dot name-dot" data-trail="start" />
+          </h1>
+          <p className="opening-line">{aboutPoints[2]}</p>
+          <p className="opening-meta">{experience}</p>
 
-        <article className="issue" id="open-issue" aria-live="polite">
-          <p className="issue-kind">{projectKind(selected)}</p>
-          <h3>{selected.name}</h3>
-          <p className="issue-brief">{selected.brief}</p>
-          <p>{selected.summary}</p>
-          <div className="issue-actions">
-            <Link className="button" to={`/projects/${selected.slug}`}>
-              Открыть проект
-            </Link>
-            <a className="text-link" href={site.telegramHref}>
+          <div className="opening-actions">
+            <a className="pill pill-primary" href={site.telegramHref}>
               Написать в Telegram
             </a>
           </div>
-        </article>
 
-        <div
-          className="slips"
-          onKeyDown={(event) => {
-            if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-              event.preventDefault();
-              moveSelection(1);
-            }
-            if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-              event.preventDefault();
-              moveSelection(-1);
-            }
-          }}
-        >
-          {groups.map((group) => (
-            <section className="slip-group" key={group.kind} aria-label={group.title}>
-              {filter === "all" ? <h3>{group.title}</h3> : null}
-              <ul>
-                {group.items.map((project) => (
-                  <li key={project.slug}>
-                    <button
-                      id={`work-${project.slug}`}
-                      type="button"
-                      className={project.slug === selected.slug ? "is-current" : undefined}
-                      aria-pressed={project.slug === selected.slug}
-                      onClick={() => chooseProject(project.slug)}
-                    >
-                      <span className="slip-name">{project.name}</span>
-                      <span className="slip-brief">{project.brief}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </section>
+          <section className="services" id="services" aria-labelledby="services-title">
+            <h2 id="services-title" className="visually-hidden">
+              Услуги
+            </h2>
+            <ul>
+              {services.map((service) => (
+                <li key={service.title}>
+                  <Link className="pill pill-soft" to={`/projects/${service.projectSlug}`}>
+                    {service.title}
+                    <span className="visually-hidden">, пример: {service.example}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </section>
 
-      <section className="band" id="services">
-        <h2>Услуги</h2>
-        <ul className="service-list">
-          {services.map((service) => (
-            <li key={service.title}>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <Link to={`/projects/${service.projectSlug}`}>{service.example}</Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="works" id="works" aria-labelledby="works-title">
+          <h2 id="works-title" className="trail-head">
+            <span className="trail-dot" data-trail="start" />
+            Работы
+          </h2>
 
-      <section className="band" id="about">
-        <h2>Обо мне</h2>
-        <ul className="about-points">
-          {aboutPoints.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      </section>
+          <ol className="steps">
+            {stones.map((stone, index) => {
+              const { project } = stone;
+              const shots = projectShots(project);
+              const side = stone.x >= 0.5 ? "is-right" : "is-left";
+              const style = { "--x": stone.x } as CSSProperties;
+              return (
+                <li
+                  key={project.slug}
+                  id={`work-${project.slug}`}
+                  className={`step size-${stone.size} ${side}${shots.length ? " has-shots" : ""}`}
+                  style={style}
+                >
+                  <Link className="stone" to={`/projects/${project.slug}`} data-trail="stone">
+                    <Disc stone={stone} eager={index < 2} decorative />
+                    <span className="stone-label">
+                      <span className="stone-name">{project.name}</span>
+                      <span className="stone-kind">{projectKind(project)}</span>
+                    </span>
+                  </Link>
+                  {shots.length ? (
+                    <div className="step-shots">
+                      {shots.map((shot) => (
+                        <img key={shot.src} src={shot.src} alt={shot.alt} loading="lazy" width={828} height={1792} />
+                      ))}
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
-      <section className="band" id="approach">
-        <h2>Как я работаю</h2>
-        <div className="prose">
-          {aboutLong.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </section>
-
-      <section className="band" id="stack">
-        <h2>С чем я работаю</h2>
-        <ul className="stack-list">
-          {stack.map((item) => (
-            <li key={item.name}>
-              <strong>{item.name}</strong>
-              <span>{item.note}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="band demonstration" id="demonstration">
-        <h2>{projects[1].name}</h2>
-        <p>{projects[1].summary}</p>
-        <div className="shots">
-          {projects[1].gallery
-            .filter((image) => image.src.endsWith(".PNG"))
-            .map((image) => (
-              <img key={image.src} src={image.src} alt={image.alt} />
-            ))}
-        </div>
-        <Link className="text-link" to="/projects/volleyball">
-          Открыть проект
-        </Link>
-      </section>
-
-      <section className="band contact" id="contact">
-        <h2>Связаться</h2>
-        <div className="contact-row">
-          <div>
-            <h3>Telegram</h3>
-            <p>{site.telegramLabel}</p>
-            <a className="button" href={site.telegramHref}>
+        <section className="finale" id="contact" aria-labelledby="contact-title">
+          <div className="finale-disc">
+            <span className="trail-dot trail-end" data-trail="end" />
+            <h2 id="contact-title">
+              Свяжитесь
+              <br />
+              со мной
+            </h2>
+            <a className="pill pill-primary" href={site.telegramHref}>
               Написать в Telegram
             </a>
+            <ul className="finale-links">
+              <li>
+                <a href={site.telegramHref}>{site.telegramLabel}</a>
+              </li>
+              <li>
+                <a href={site.emailHref}>{site.email}</a>
+              </li>
+            </ul>
           </div>
-          <div>
-            <h3>Email</h3>
-            <p>{site.email}</p>
-            <a className="button" href={site.emailHref}>
-              Написать на почту
-            </a>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }
