@@ -13,17 +13,17 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="mast">
-      <Link className="mast-name" to="/" onClick={() => setOpen(false)}>
+    <header className="top">
+      <Link className="top-name" to="/" onClick={() => setOpen(false)}>
         {site.name}
       </Link>
-      <nav className="mast-links" aria-label="Разделы">
+      <nav className="top-links" aria-label="Разделы">
         {links.map((link) => (
           <a key={link.href} href={link.href}>
             {link.label}
           </a>
         ))}
-        <a className="mast-write" href={site.telegramHref}>
+        <a className="pill pill-primary" href={site.telegramHref}>
           Telegram
         </a>
       </nav>
@@ -36,7 +36,7 @@ export function SiteHeader() {
       >
         {open ? "Закрыть" : "Меню"}
       </button>
-      <nav id="site-menu" className={open ? "mast-menu is-open" : "mast-menu"} aria-label="Разделы">
+      <nav id="site-menu" className={open ? "top-menu is-open" : "top-menu"} aria-label="Разделы">
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
             {link.label}

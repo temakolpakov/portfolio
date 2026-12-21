@@ -1,50 +1,47 @@
 # Design
 
+Variant «grok-2»: an open field of readable names.
+
 ## Direction contract
 
-THESIS: The first screen is a dense catalog of all 15 works, grouped by the kind of job a client remembers. Choosing a slip opens that issue in place, and the other slips stay on screen. It refuses the green field, the contents page, the split hero, and a photo grid of generic covers.
+THESIS: The page is a quiet field of large project names. Each of the 15 works is a soft oval cover beside a name that can be read at a glance. It refuses the winding trail, the dark kinetic strip, the magazine spread, the dense catalog, and square cards.
 
-OWN-WORLD: Cool carbon sheet `#d5dde6`, ink `#1b2430`, open slip `#f3f6f8`. Type is Figtree. Each slip carries the project name, its kind, and its brief. The open issue is an ink block. No cover tiles, no logo row, no giant empty field.
+OWN-WORLD: Pale sage mist `#e8efe8`, ink `#1b261e`, one moss `#2a6848` for Telegram. Covers sit in wide ovals. Rows have no boxes until hover, when a paper wash `#f4f8f3` appears. Contact sits in a soft oval well `#d7e4d6`. Type is Manrope for names and Nunito Sans for reading.
 
-STORY: A client sees who Artem is, scans many named projects at once, narrows them by bots, backends, panels, or systems, opens one record, and writes on Telegram or by email.
+STORY: A client sees who Artem is, reads the named works, opens one, and writes on Telegram or by email.
 
-FIRST VIEWPORT: A compact mast holds the name, section links, and Telegram. Under it, the role and one sentence. Kind filters sit on one line. The open issue «Запись на волейбол» is a short ink band with its brief and a link. The catalog of the other works fills the rest of the screen as tight slips. The first screen carries no photographs.
+FIRST VIEWPORT: The name is large on the left. One sentence, the experience line, and Telegram sit under it. The first works begin below with readable names.
 
-FORM: Edition, Taste Skill seed 1859342270, print guide. The three-column opening with a large empty archive was ruled out because the brief asks for many projects and little empty space. Figtree stays: the shipped file draws Cyrillic. Impeccable concept-seed did not roll: it stopped on a telemetry question that was not answered for the user. seed: none (unavailable).
+FORM: Open name field. Closest feeling to the spacious path: air, softness, little text. The path itself is not reused. seed: none (pinned) "open, soft, little text, readable project names, not square cards".
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 ## World
 
-A client reads this on a laptop or a phone in ordinary daylight, looking for a job that already exists, then writes. The page is a carbon catalog sheet: cool grey ground, dark ink, and one open issue.
-
-Physical scene: daylight, a phone or a laptop, a decision to write.
+A client opens the site on a laptop or a phone in daylight, looks for a job that already exists, and writes. The ground is pale sage so the covers keep their colour and the names stay dark and readable.
 
 ## Colors
 
-- Carbon sheet `#d5dde6` carries the catalog and the reading bands.
-- Ink `#1b2430` carries text, the mast rule, and the open issue.
-- Open slip `#f3f6f8` is the text on the ink issue and the fill of the write action on ink.
-- Kind labels and briefs stay in ink. Secondary lines use the same ink, not gray.
+- Mist `#e8efe8`: the page.
+- Mist deep `#d7e4d6`: contact well, quiet fills, menu.
+- Paper `#f4f8f3`: hover wash and feature pills.
+- Ink `#1b261e` for names; soft ink `#314338` for second lines.
+- Moss `#2a6848`: Telegram and focus.
 
 ## Typography
 
-Figtree for every role, weight 560 on names, tracking -0.015em on the open issue title. The public copy is Russian, and the shipped Figtree file draws those letters.
-
-The open project name is the largest type in the catalog. Slip names stay close to reading size so many works fit. No uppercase labels, no section numbers.
+Manrope Variable for the name, project titles, and section heads. Nunito Sans Variable for everything else. Both draw Cyrillic and ship from Fontsource. No uppercase labels, no eyebrows, no section numbers.
 
 ## Layout
 
-The mast is one short row. The catalog is the page. Slips sit in three columns on a wide screen, two on a narrow one, and one on a phone. Each slip shows the name, the kind, and the brief. A kind filter hides the other groups and keeps the current choice if it still matches.
+Home is one column: opening, works, services, about, stack, contact. Each work is an oval cover and a large name. On a phone the same list stays, names wrap, and the menu folds behind «Меню».
 
-A project page keeps the mast, then the record, its features, and the same dense catalog of the other works. Volleyball is the only project that shows images: the two Telegram screens, whole, at their own proportion.
-
-On a phone the open issue stays above the slips. The menu folds behind «Меню».
+A project page keeps the oval cover, the large name, one summary, features as pills, Telegram screens when they exist, the next work, and the other names.
 
 ## Motion
 
-Choosing a slip or a filter replaces the issue immediately. Keyboard selection does not animate. Press scales a control to 0.97. Hover styles only on fine pointers. Reduced motion changes nothing further, because selection does not move.
+Rows rise 18px and fade in once as they enter. Project hero rises on open. Hover only tints the row on fine pointers. Press scales a pill to 0.97. Ease `cubic-bezier(0.23, 1, 0.32, 1)`. Reduced motion shows everything at once.
 
 ## Do not
 
-No green field, no contents sheet, no split hero, no pale editorial ground, no cover gallery, no invented project facts, no logo row. Do not crop the volleyball screens.
+No trail, no dark strip, no magazine spread, no dense slips, no square cards, no long paragraphs on the home page, no invented project facts, no cropped Telegram screens.

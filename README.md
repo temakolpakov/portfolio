@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Сборка: `npm run build`. Просмотр сборки: `npm run preview`.
+Сайт открывается на [http://localhost:8086](http://localhost:8086). Сборка: `npm run build`. Просмотр сборки: `npm run preview`, тоже на порту 8086.
 
 ## Docker
 
@@ -20,4 +20,4 @@ npm run dev
 docker compose up --build
 ```
 
-Сайт открывается на [http://localhost:8080](http://localhost:8080).
+Сайт открывается на [http://localhost:8086](http://localhost:8086).
