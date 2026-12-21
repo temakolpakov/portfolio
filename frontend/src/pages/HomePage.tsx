@@ -3,12 +3,10 @@ import { Link, useLocation } from "react-router-dom";
 import { projects } from "../data/projects";
 import { aboutLong, aboutPoints, services, site, stack } from "../data/site";
 
-const proofProjects = projects.slice(0, 6);
-
 export function HomePage() {
-  const [selectedSlug, setSelectedSlug] = useState(proofProjects[0].slug);
+  const [selectedSlug, setSelectedSlug] = useState(projects[0].slug);
   const selected = useMemo(
-    () => proofProjects.find((project) => project.slug === selectedSlug) ?? proofProjects[0],
+    () => projects.find((project) => project.slug === selectedSlug) ?? projects[0],
     [selectedSlug],
   );
   const location = useLocation();
@@ -57,60 +55,95 @@ export function HomePage() {
     };
   }, [location.hash, location.pathname]);
 
+  const chooseProject = (slug: string) => {
+    setSelectedSlug(slug);
+    if (!window.matchMedia("(max-width: 760px)").matches) {
+      return;
+    }
+    const stage = document.querySelector(".opening-stage");
+    const header = document.querySelector(".site-header");
+    if (!stage) {
+      return;
+    }
+    const gap = (header?.getBoundingClientRect().height ?? 0) + 12;
+    const rect = stage.getBoundingClientRect();
+    const fullyVisible = rect.top >= gap && rect.bottom <= window.innerHeight - 8;
+    if (fullyVisible) {
+      return;
+    }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: window.scrollY + rect.top - gap,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  const moveSelection = (direction: 1 | -1) => {
+    const focusedId = document.activeElement instanceof HTMLElement ? document.activeElement.id : "";
+    const focusedSlug = focusedId.startsWith("project-choice-")
+      ? focusedId.slice("project-choice-".length)
+      : selected.slug;
+    const index = projects.findIndex((project) => project.slug === focusedSlug);
+    const next = projects[(index + direction + projects.length) % projects.length];
+    chooseProject(next.slug);
+    document.getElementById(`project-choice-${next.slug}`)?.focus();
+  };
+
   return (
     <main>
-      <section className="feature" aria-labelledby="hero-title">
-        <div className="feature-copy">
+      <section className="opening" aria-labelledby="hero-title">
+        <div className="opening-id">
+          <h1 id="hero-title">{site.name}</h1>
           <p className="role">{site.role}</p>
-          <p className="feature-selected">
-            <Link to={`/projects/${selected.slug}`}>{selected.name}</Link>
-            <span>{selected.brief}</span>
-          </p>
-          <nav className="feature-links" aria-label="К разделам">
-            <a className="button" href="#contact">
-              Написать
-            </a>
-            <a href="#projects">Смотреть проекты</a>
-          </nav>
+          <p className="opening-lead">{aboutPoints[2]}</p>
         </div>
-        <figure className="feature-work">
-          <img src={selected.cover} alt={selected.coverAlt} />
-        </figure>
-        <h1 id="hero-title">{site.name}</h1>
-        <div className="feature-strip" role="list">
-          {proofProjects.map((project) => {
+        <div
+          className="opening-names"
+          role="list"
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+              event.preventDefault();
+              moveSelection(1);
+            }
+            if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              moveSelection(-1);
+            }
+          }}
+        >
+          {projects.map((project) => {
             const current = project.slug === selected.slug;
             return (
-              <div key={project.slug} className={current ? "feature-choice is-current" : "feature-choice"} role="listitem">
+              <div key={project.slug} role="listitem">
                 <button
+                  id={`project-choice-${project.slug}`}
                   type="button"
+                  className={current ? "is-current" : undefined}
                   aria-current={current ? "true" : undefined}
-                  aria-label={project.name}
-                  onClick={() => {
-                    setSelectedSlug(project.slug);
-                    const work = document.querySelector(".feature-work");
-                    const header = document.querySelector(".site-header");
-                    if (!work) {
-                      return;
-                    }
-                    const gap = (header?.getBoundingClientRect().height ?? 0) + 12;
-                    const rect = work.getBoundingClientRect();
-                    const fullyVisible = rect.top >= gap && rect.bottom <= window.innerHeight - 8;
-                    if (fullyVisible) {
-                      return;
-                    }
-                    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                    window.scrollTo({
-                      top: window.scrollY + rect.top - gap,
-                      behavior: reduceMotion ? "auto" : "smooth",
-                    });
-                  }}
+                  onClick={() => chooseProject(project.slug)}
                 >
-                  <img src={project.cover} alt="" />
+                  {project.name}
                 </button>
               </div>
             );
           })}
+        </div>
+        <div className="opening-stage">
+          <figure className="opening-sample">
+            <div className="opening-plate">
+              <img key={selected.slug} src={selected.cover} alt={selected.coverAlt} />
+            </div>
+            <figcaption>
+              <Link to={`/projects/${selected.slug}`}>{selected.name}</Link>
+              <span>{selected.brief}</span>
+            </figcaption>
+          </figure>
+          <div className="opening-action">
+            <a className="button" href="#contact">
+              Написать
+            </a>
+            <a href="#projects">Смотреть проекты</a>
+          </div>
         </div>
       </section>
 
