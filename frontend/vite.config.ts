@@ -4,6 +4,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: { port: 8081, strictPort: true },
-  preview: { port: 8081, strictPort: true },
+  server: { port: 8084, strictPort: true },
+  preview: { port: 8084, strictPort: true },
 })

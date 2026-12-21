@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Сайт открывается на [http://localhost:8081](http://localhost:8081). Сборка: `npm run build`. Просмотр сборки: `npm run preview`, тоже на порту 8081.
+Сайт открывается на [http://localhost:8084](http://localhost:8084). Сборка: `npm run build`. Просмотр сборки: `npm run preview`, тоже на порту 8084.
 
 ## Docker
 
@@ -20,4 +20,4 @@ npm run dev
 docker compose up --build
 ```
 
-Сайт открывается на [http://localhost:8081](http://localhost:8081).
+Сайт открывается на [http://localhost:8084](http://localhost:8084).
