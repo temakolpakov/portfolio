@@ -7,7 +7,9 @@ import "./index.css";
 import App from "./App.tsx";
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.documentElement.classList.add("motion");
+  const root = document.documentElement;
+  root.classList.add("arriving");
+  window.setTimeout(() => root.classList.remove("arriving"), 1600);
 }
 
 createRoot(document.getElementById("root")!).render(

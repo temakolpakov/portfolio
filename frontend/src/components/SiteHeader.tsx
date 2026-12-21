@@ -1,22 +1,12 @@
-import { Link, useLocation } from "react-router-dom";
 import { site } from "../data/site";
+import { SoftLink } from "./SoftLink";
 
 export function SiteHeader() {
-  const { pathname } = useLocation();
-  const atHome = pathname === "/";
-
   return (
     <header className="top">
-      {atHome ? (
-        <span />
-      ) : (
-        <Link className="top-name" to="/">
-          {site.name}
-        </Link>
-      )}
-      <Link className="pill pill-quiet" to="/#contact">
-        Связаться
-      </Link>
+      <SoftLink className="top-name" to="/">
+        {site.name}
+      </SoftLink>
     </header>
   );
 }

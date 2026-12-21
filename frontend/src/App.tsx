@@ -1,36 +1,36 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
-import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { routeCommitted } from "./navigation/softNavigate";
 import { HomePage } from "./pages/HomePage";
 import { ProjectPage } from "./pages/ProjectPage";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
-  const resetScroll = () => {
-    if (hash) {
-      return;
+  useLayoutEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  };
-
-  useLayoutEffect(resetScroll, [pathname, hash]);
-  useEffect(resetScroll, [pathname, hash]);
+  }, [pathname, hash]);
 
   return null;
 }
 
 export default function App() {
+  const { key, pathname } = useLocation();
+
+  /* Runs after the layout effects of the routes below, so scroll is already in place. */
+  useLayoutEffect(routeCommitted, [key]);
+
   return (
     <div className="page">
       <ScrollToTop />
-      <SiteHeader />
+      {pathname === "/" ? null : <SiteHeader />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects/:slug" element={<ProjectPage />} />
       </Routes>
-      <SiteFooter />
     </div>
   );
 }

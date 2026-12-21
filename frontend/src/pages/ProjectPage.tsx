@@ -1,54 +1,60 @@
-import { Link, useParams } from "react-router-dom";
-import { Disc } from "../components/Disc";
-import { stoneFor, stones } from "../data/path";
+import type { CSSProperties } from "react";
+import { useParams } from "react-router-dom";
+import { Arcs } from "../components/Arcs";
+import { Cover } from "../components/Cover";
+import { SiteFooter } from "../components/SiteFooter";
+import { SoftLink } from "../components/SoftLink";
+import { workFor, works } from "../data/orbit";
 import { projectKind, projectShots } from "../data/projects";
 import { site } from "../data/site";
 
 export function ProjectPage() {
   const { slug } = useParams();
-  const stone = slug ? stoneFor(slug) : undefined;
+  const work = workFor(slug);
 
-  if (!stone) {
+  if (!work) {
     return (
       <main className="lost">
         <h1>Проект не найден</h1>
         <p>Такой работы нет в портфолио.</p>
-        <Link className="pill pill-soft" to="/#works">
+        <SoftLink className="pill pill-soft" to="/#works">
           Все работы
-        </Link>
+        </SoftLink>
       </main>
     );
   }
 
-  const { project } = stone;
-  const index = stones.indexOf(stone);
-  const next = stones[(index + 1) % stones.length];
-  const previous = stones[(index - 1 + stones.length) % stones.length];
+  const { project } = work;
+  const index = works.indexOf(work);
+  const next = works[(index + 1) % works.length];
+  const previous = works[(index - 1 + works.length) % works.length];
   const shots = projectShots(project);
 
   return (
     <main className="project" key={project.slug}>
-      <article className="project-hero">
-        <Disc stone={stone} eager className="project-disc" />
-        <div className="project-text">
-          <h1>{project.name}</h1>
-          <p className="project-kind">
-            {projectKind(project)} · {index + 1} из {stones.length}
-          </p>
-          <p className="project-summary">{project.summary}</p>
-          <ul className="project-features" aria-label="Что умеет">
-            {project.features.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-          <div className="project-actions">
-            <a className="pill pill-primary" href={site.telegramHref}>
-              Написать в Telegram
-            </a>
-            <Link className="pill pill-soft" to={`/#work-${project.slug}`}>
-              Все работы
-            </Link>
-          </div>
+      <div className="project-stage">
+        <Arcs left={34} right={34} />
+        <span className="lens" style={{ "--tone": work.tone } as CSSProperties}>
+          <Cover work={work} eager className="lens-face is-on" />
+        </span>
+      </div>
+
+      <article className="project-text">
+        <h1>{project.name}</h1>
+        <p className="project-kind">{projectKind(project)}</p>
+        <p className="project-summary">{project.summary}</p>
+        <ul className="project-features" aria-label="Что умеет">
+          {project.features.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+        <div className="project-actions">
+          <a className="pill pill-primary" href={site.telegramHref}>
+            Написать в Telegram
+          </a>
+          <SoftLink className="pill pill-soft" to={`/#work-${project.slug}`}>
+            Все работы
+          </SoftLink>
         </div>
       </article>
 
@@ -60,42 +66,24 @@ export function ProjectPage() {
         </section>
       ) : null}
 
-      <nav className="onward" aria-label="Дальше по работам">
-        <Link className="onward-next" to={`/projects/${next.project.slug}`}>
-          <Disc stone={next} decorative className="onward-disc" />
-          <span className="onward-text">
-            <span className="onward-hint">Дальше</span>
-            <span className="onward-name">{next.project.name}</span>
+      <nav className="neighbors" aria-label="Соседние работы">
+        <SoftLink className="neighbor is-prev" to={`/projects/${previous.project.slug}`}>
+          <Cover work={previous} decorative />
+          <span className="neighbor-text">
+            <span className="neighbor-hint">Назад</span>
+            <span className="neighbor-name">{previous.project.name}</span>
           </span>
-        </Link>
-        <Link className="onward-back" to={`/projects/${previous.project.slug}`}>
-          Назад: {previous.project.name}
-        </Link>
+        </SoftLink>
+        <SoftLink className="neighbor is-next" to={`/projects/${next.project.slug}`}>
+          <Cover work={next} decorative />
+          <span className="neighbor-text">
+            <span className="neighbor-hint">Дальше</span>
+            <span className="neighbor-name">{next.project.name}</span>
+          </span>
+        </SoftLink>
       </nav>
 
-      <nav className="beads" aria-label="Все работы по порядку">
-        <ol>
-          {stones.map((item) => (
-            <li key={item.project.slug}>
-              <Link
-                to={`/projects/${item.project.slug}`}
-                aria-current={item === stone ? "page" : undefined}
-                aria-label={item.project.name}
-                title={item.project.name}
-              >
-                <img
-                  src={item.project.cover}
-                  alt=""
-                  loading="lazy"
-                  width={64}
-                  height={64}
-                  style={{ padding: item.inset, background: item.ground, objectFit: item.inset ? "contain" : "cover" }}
-                />
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <SiteFooter />
     </main>
   );
 }

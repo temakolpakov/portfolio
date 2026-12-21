@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Disc } from "../components/Disc";
-import { Trail } from "../components/Trail";
-import { stones } from "../data/path";
-import { projectKind, projectShots } from "../data/projects";
+import { Fragment, useLayoutEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { Cover } from "../components/Cover";
+import { Orbit } from "../components/Orbit";
+import { SiteFooter } from "../components/SiteFooter";
+import { SoftLink } from "../components/SoftLink";
+import { workFor } from "../data/orbit";
 import { aboutPoints, services, site } from "../data/site";
 
 function useHashLanding() {
@@ -19,8 +20,16 @@ function useHashLanding() {
       if (!target) {
         return;
       }
-      const block = target.classList.contains("step") ? "center" : "start";
-      target.scrollIntoView({ block, behavior: "auto" });
+      if (!target.classList.contains("work")) {
+        target.scrollIntoView({ block: "start", behavior: "auto" });
+        return;
+      }
+      if (window.matchMedia("(min-width: 1000px)").matches) {
+        /* The whole ring sits at the top of the page. */
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        return;
+      }
+      target.scrollIntoView({ block: "center", behavior: "auto" });
     };
     land();
     const frame = requestAnimationFrame(land);
@@ -28,141 +37,81 @@ function useHashLanding() {
   }, [hash, pathname]);
 }
 
-function useReveal(element: HTMLElement | null) {
-  useEffect(() => {
-    if (!element || !document.documentElement.classList.contains("motion")) {
-      return;
-    }
-    const steps = Array.from(element.querySelectorAll<HTMLElement>(".step"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-    steps.forEach((step) => {
-      const rect = step.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        step.classList.add("is-in");
-      } else {
-        observer.observe(step);
-      }
-    });
-    return () => observer.disconnect();
-  }, [element]);
-}
-
 const experience = "Опыт — 6 лет, более 50 проектов";
 
+/* Keeps «telegram-ботов» and «backend-разработкой» from breaking at the hyphen. */
+function unbroken(text: string) {
+  return text.split(" ").map((word, index) => (
+    <Fragment key={index}>
+      {index ? " " : null}
+      {word.includes("-") ? <span className="nowrap">{word}</span> : word}
+    </Fragment>
+  ));
+}
+
 export function HomePage() {
-  const [journey, setJourney] = useState<HTMLDivElement | null>(null);
   useHashLanding();
-  useReveal(journey);
 
   return (
     <main className="home">
-      <div className="journey" ref={setJourney}>
-        <Trail host={journey} />
+      <section className="opening" aria-labelledby="hero-title">
+        <h1 id="hero-title">{site.name}</h1>
+        <p className="opening-line">{unbroken(aboutPoints[2])}</p>
+        <p className="opening-meta">{experience}</p>
+        <a className="pill pill-primary" href={site.telegramHref}>
+          Написать в Telegram
+        </a>
+      </section>
 
-        <section className="opening" aria-labelledby="hero-title">
-          <h1 id="hero-title" className="opening-name">
-            Артём
-            <br />
-            Колпаков
-            <span className="trail-dot name-dot" data-trail="start" />
-          </h1>
-          <p className="opening-line">{aboutPoints[2]}</p>
-          <p className="opening-meta">{experience}</p>
+      <section className="stage" id="works" aria-labelledby="works-title">
+        <h2 id="works-title" className="visually-hidden">
+          Работы
+        </h2>
+        <Orbit />
+      </section>
 
-          <div className="opening-actions">
-            <a className="pill pill-primary" href={site.telegramHref}>
-              Написать в Telegram
-            </a>
-          </div>
-
-          <section className="services" id="services" aria-labelledby="services-title">
-            <h2 id="services-title" className="visually-hidden">
-              Услуги
-            </h2>
-            <ul>
-              {services.map((service) => (
-                <li key={service.title}>
-                  <Link className="pill pill-soft" to={`/projects/${service.projectSlug}`}>
-                    {service.title}
-                    <span className="visually-hidden">, пример: {service.example}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </section>
-
-        <section className="works" id="works" aria-labelledby="works-title">
-          <h2 id="works-title" className="trail-head">
-            <span className="trail-dot" data-trail="start" />
-            Работы
-          </h2>
-
-          <ol className="steps">
-            {stones.map((stone, index) => {
-              const { project } = stone;
-              const shots = projectShots(project);
-              const side = stone.x >= 0.5 ? "is-right" : "is-left";
-              const style = { "--x": stone.x } as CSSProperties;
-              return (
-                <li
-                  key={project.slug}
-                  id={`work-${project.slug}`}
-                  className={`step size-${stone.size} ${side}${shots.length ? " has-shots" : ""}`}
-                  style={style}
-                >
-                  <Link className="stone" to={`/projects/${project.slug}`} data-trail="stone">
-                    <Disc stone={stone} eager={index < 2} decorative />
-                    <span className="stone-label">
-                      <span className="stone-name">{project.name}</span>
-                      <span className="stone-kind">{projectKind(project)}</span>
-                    </span>
-                  </Link>
-                  {shots.length ? (
-                    <div className="step-shots">
-                      {shots.map((shot) => (
-                        <img key={shot.src} src={shot.src} alt={shot.alt} loading="lazy" width={828} height={1792} />
-                      ))}
-                    </div>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <section className="finale" id="contact" aria-labelledby="contact-title">
-          <div className="finale-disc">
-            <span className="trail-dot trail-end" data-trail="end" />
-            <h2 id="contact-title">
-              Свяжитесь
-              <br />
-              со мной
-            </h2>
-            <a className="pill pill-primary" href={site.telegramHref}>
-              Написать в Telegram
-            </a>
-            <ul className="finale-links">
-              <li>
-                <a href={site.telegramHref}>{site.telegramLabel}</a>
+      <section className="services" id="services" aria-labelledby="services-title">
+        <h2 id="services-title">Услуги</h2>
+        <ul>
+          {services.map((service) => {
+            const example = workFor(service.projectSlug);
+            return (
+              <li key={service.title}>
+                <SoftLink className="capsule" to={`/projects/${service.projectSlug}`}>
+                  {example ? <Cover work={example} decorative /> : null}
+                  <span className="capsule-text">
+                    <span className="capsule-title">{service.title}</span>
+                    <span className="capsule-note">Пример: {service.example}</span>
+                  </span>
+                </SoftLink>
               </li>
-              <li>
-                <a href={site.emailHref}>{site.email}</a>
-              </li>
-            </ul>
-          </div>
-        </section>
-      </div>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="ending" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Свяжитесь со мной</h2>
+        <ul className="reach">
+          <li>
+            <a className="capsule capsule-plain capsule-primary" href={site.telegramHref}>
+              <span className="capsule-text">
+                <span className="capsule-note">Telegram</span>
+                <span className="capsule-title">{site.telegramLabel}</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a className="capsule capsule-plain" href={site.emailHref}>
+              <span className="capsule-text">
+                <span className="capsule-note">Почта</span>
+                <span className="capsule-title">{site.email}</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <SiteFooter />
+      </section>
     </main>
   );
 }
