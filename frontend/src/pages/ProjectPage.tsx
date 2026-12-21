@@ -35,7 +35,9 @@ export function ProjectPage() {
       </header>
       <div className="project-gallery">
         {covers.map((image) => (
-          <img key={image.src} className="project-cover" src={image.src} alt={image.alt} />
+          <figure key={image.src} className="project-cover">
+            <img src={image.src} alt={image.alt} />
+          </figure>
         ))}
         {phoneShots.length > 0 ? (
           <div className="phone-shots">

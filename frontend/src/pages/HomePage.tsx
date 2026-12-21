@@ -59,35 +59,58 @@ export function HomePage() {
 
   return (
     <main>
-      <section className="proofs" aria-labelledby="hero-title">
-        <div className="proof-strip" role="list">
+      <section className="feature" aria-labelledby="hero-title">
+        <div className="feature-copy">
+          <p className="role">{site.role}</p>
+          <p className="feature-selected">
+            <Link to={`/projects/${selected.slug}`}>{selected.name}</Link>
+            <span>{selected.brief}</span>
+          </p>
+          <nav className="feature-links" aria-label="К разделам">
+            <a className="button" href="#contact">
+              Написать
+            </a>
+            <a href="#projects">Смотреть проекты</a>
+          </nav>
+        </div>
+        <figure className="feature-work">
+          <img src={selected.cover} alt={selected.coverAlt} />
+        </figure>
+        <h1 id="hero-title">{site.name}</h1>
+        <div className="feature-strip" role="list">
           {proofProjects.map((project) => {
             const current = project.slug === selected.slug;
             return (
-              <div key={project.slug} className={current ? "proof is-current" : "proof"} role="listitem">
+              <div key={project.slug} className={current ? "feature-choice is-current" : "feature-choice"} role="listitem">
                 <button
                   type="button"
                   aria-current={current ? "true" : undefined}
                   aria-label={project.name}
-                  onClick={() => setSelectedSlug(project.slug)}
+                  onClick={() => {
+                    setSelectedSlug(project.slug);
+                    const work = document.querySelector(".feature-work");
+                    const header = document.querySelector(".site-header");
+                    if (!work) {
+                      return;
+                    }
+                    const gap = (header?.getBoundingClientRect().height ?? 0) + 12;
+                    const rect = work.getBoundingClientRect();
+                    const fullyVisible = rect.top >= gap && rect.bottom <= window.innerHeight - 8;
+                    if (fullyVisible) {
+                      return;
+                    }
+                    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    window.scrollTo({
+                      top: window.scrollY + rect.top - gap,
+                      behavior: reduceMotion ? "auto" : "smooth",
+                    });
+                  }}
                 >
                   <img src={project.cover} alt="" />
                 </button>
               </div>
             );
           })}
-        </div>
-        <div className="proof-copy">
-          <h1 id="hero-title">{site.name}</h1>
-          <p className="role">{site.role}</p>
-          <p className="proof-selected">
-            <Link to={`/projects/${selected.slug}`}>{selected.name}</Link>
-            <span>{selected.brief}</span>
-          </p>
-          <nav className="proof-links" aria-label="К разделам">
-            <a href="#projects">Смотреть проекты</a>
-            <a href="#contact">Написать</a>
-          </nav>
         </div>
       </section>
 
@@ -154,7 +177,9 @@ export function HomePage() {
           {projects.map((project) => (
             <li key={project.slug}>
               <Link to={`/projects/${project.slug}`}>
-                <img src={project.cover} alt="" />
+                <span className="cover-frame">
+                  <img src={project.cover} alt="" />
+                </span>
                 <span>
                   <strong>{project.name}</strong>
                   <em>{project.brief}</em>

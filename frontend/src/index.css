@@ -1,20 +1,21 @@
 :root {
-  --paper: #e7ece6;
-  --paper-2: #f4f7f3;
-  --ink: #17211c;
-  --muted: #314039;
-  --rule: #c5cec4;
-  --action: #1d5c40;
-  --action-ink: #f3faf6;
-  --focus: #1d5c40;
-  --space: clamp(1.1rem, 3.4vw, 3.5rem);
+  --ground: #14110e;
+  --ground-2: #1d1915;
+  --plate: #f6f1e8;
+  --ink: #f6f1e8;
+  --muted: #d9cfc2;
+  --rule: #3a332c;
+  --action: #f0b429;
+  --action-ink: #1a140c;
+  --focus: #f0b429;
+  --space: clamp(1.1rem, 3.6vw, 3.8rem);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  color-scheme: light;
+  color-scheme: dark;
   font-family: "Onest Variable", "Onest", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
 }
 
@@ -30,7 +31,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--paper);
+  background: var(--ground);
 }
 
 body {
@@ -38,8 +39,8 @@ body {
 }
 
 ::selection {
-  background: #cfe3d6;
-  color: var(--ink);
+  background: #f0b429;
+  color: #1a140c;
 }
 
 :focus-visible {
@@ -89,7 +90,7 @@ em {
   gap: 1rem;
   padding: 0.9rem var(--space);
   padding-top: max(0.9rem, env(safe-area-inset-top));
-  background: color-mix(in srgb, var(--paper) 92%, white);
+  background: var(--ground);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -119,108 +120,128 @@ main {
   flex: 1;
 }
 
-.proofs {
+.feature {
   display: grid;
-  gap: 1.4rem;
-  padding: var(--space);
+  grid-template-columns: minmax(16rem, 0.78fr) minmax(18rem, 1.22fr);
+  grid-template-areas:
+    "copy work"
+    "title work"
+    "strip strip";
+  gap: 1.2rem 2rem;
+  align-items: end;
   min-height: calc(100svh - 4.2rem);
-  align-content: end;
+  padding: var(--space);
 }
 
-.proof-strip {
-  display: flex;
-  align-items: end;
-  gap: 0.7vw;
-  min-height: 42svh;
-}
-
-.proof {
-  flex: 1;
-  min-width: 0;
-}
-
-.proof button {
-  display: block;
-  width: 100%;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.proof img {
-  width: 100%;
-  aspect-ratio: 1;
-  height: auto;
-  max-height: 18svh;
-  object-fit: contain;
-  object-position: center;
-  background: var(--paper-2);
-}
-
-.proof.is-current {
-  flex: 2.6;
-}
-
-.proof.is-current img {
-  max-height: 52svh;
-  aspect-ratio: 1;
-}
-
-.proof-copy {
+.feature-copy {
+  grid-area: copy;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr);
-  gap: 1rem 1.5rem;
-  align-items: end;
-}
-
-.proof-copy h1 {
-  font-size: clamp(2.1rem, 6vw, 5.4rem);
-  justify-self: start;
+  gap: 1rem;
+  align-self: start;
+  padding-top: 0.4rem;
 }
 
 .role {
   margin: 0;
-  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
   color: var(--muted);
 }
 
-.proof-selected {
+.feature-selected {
   margin: 0;
   display: grid;
-  gap: 0.25rem;
+  gap: 0.3rem;
+  max-width: 28rem;
 }
 
-.proof-selected a {
-  font-weight: 600;
+.feature-selected a {
+  font-weight: 650;
   text-underline-offset: 0.18em;
 }
 
-.proof-selected span {
+.feature-selected span {
   color: var(--muted);
 }
 
-.proof-links {
+.feature-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem 1.2rem;
-  justify-content: end;
+  align-items: center;
 }
 
-.proof-links a,
+.feature-links a:not(.button),
 .text-link,
 .back-link a,
 .project-pager a {
   text-underline-offset: 0.18em;
 }
 
+.feature-work {
+  grid-area: work;
+  position: relative;
+  margin: 0;
+  height: min(58svh, 32rem);
+  padding: clamp(1rem, 3vw, 2.4rem);
+  background: var(--plate);
+  scroll-margin-top: 5.5rem;
+}
+
+.feature-work img,
+.feature-choice img,
+.cover-frame img,
+.project-cover img {
+  position: absolute;
+  inset: 0.7rem;
+  width: calc(100% - 1.4rem);
+  height: calc(100% - 1.4rem);
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+.feature-work img {
+  inset: clamp(1rem, 3vw, 2.4rem);
+  width: calc(100% - 2 * clamp(1rem, 3vw, 2.4rem));
+  height: calc(100% - 2 * clamp(1rem, 3vw, 2.4rem));
+}
+
+.feature h1 {
+  grid-area: title;
+  font-size: clamp(2.6rem, 6vw, 6rem);
+  max-width: 8ch;
+}
+
+.feature-strip {
+  grid-area: strip;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.feature-choice button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0.55rem;
+  border: 1px solid var(--rule);
+  background: var(--plate);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.feature-choice.is-current button {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+
 .section,
 .project-page,
 .project-missing {
   padding: clamp(3.2rem, 8vw, 6.5rem) var(--space);
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .section h2,
@@ -248,7 +269,6 @@ main {
 }
 
 .about-long {
-  margin-top: 0;
   max-width: 42rem;
   display: grid;
   gap: 1rem;
@@ -299,6 +319,7 @@ main {
   width: 3.2rem;
   height: 3.2rem;
   object-fit: contain;
+  background: var(--plate);
 }
 
 .lead-work p {
@@ -320,7 +341,7 @@ main {
   max-height: 36rem;
   object-fit: contain;
   object-position: top center;
-  background: #111;
+  background: #0b0b0b;
 }
 
 .project-index {
@@ -331,22 +352,23 @@ main {
 
 .project-index a {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.1rem;
   align-items: center;
-  padding: 0.9rem 0;
+  padding: 0.85rem 0;
   border-bottom: 1px solid var(--rule);
   text-decoration: none;
 }
 
-.project-index img {
-  width: 5.5rem;
-  height: 5.5rem;
-  object-fit: contain;
-  background: var(--paper-2);
+.cover-frame {
+  position: relative;
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  background: var(--plate);
 }
 
-.project-index span {
+.project-index span:last-child {
   display: grid;
   gap: 0.2rem;
 }
@@ -414,9 +436,17 @@ main {
   margin-bottom: 0.7rem;
 }
 
+.project-head p,
+.project-copy p {
+  color: var(--muted);
+}
+
 .project-cover {
-  width: min(100%, 28rem);
-  background: var(--paper-2);
+  position: relative;
+  margin: 0;
+  width: min(100%, 32rem);
+  aspect-ratio: 1;
+  background: var(--plate);
 }
 
 .phone-shots {
@@ -448,7 +478,7 @@ main {
 
 @media (hover: hover) and (pointer: fine) {
   .site-nav a:hover,
-  .proof-links a:hover,
+  .feature-links a:hover,
   .text-link:hover,
   .project-index a:hover strong,
   .project-pager a:hover,
@@ -457,11 +487,11 @@ main {
   }
 
   .button:hover {
-    background: #164832;
+    background: #ffd56a;
   }
 
-  .proof button:hover img {
-    opacity: 0.86;
+  .feature-choice button:hover {
+    border-color: var(--muted);
   }
 }
 
@@ -488,7 +518,7 @@ main {
     flex-direction: column;
     gap: 0.2rem;
     padding: 0.6rem 0 0.8rem;
-    background: var(--paper);
+    background: var(--ground);
     border-bottom: 1px solid var(--rule);
   }
 
@@ -502,35 +532,38 @@ main {
     align-items: center;
   }
 
-  .proofs {
+  .feature {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "work"
+      "title"
+      "copy"
+      "strip";
     min-height: auto;
+    align-items: start;
   }
 
-  .proof-strip {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
-    align-items: center;
-    min-height: 0;
+  .feature-work {
+    height: auto;
+    aspect-ratio: 1;
+    width: 100%;
   }
 
-  .proof {
-    grid-column: 2;
+  .feature-work img {
+    inset: 1rem;
+    width: calc(100% - 2rem);
+    height: calc(100% - 2rem);
   }
 
-  .proof img {
-    max-height: 11svh;
+  .feature h1 {
+    font-size: clamp(2.2rem, 12vw, 3.4rem);
+    max-width: none;
   }
 
-  .proof.is-current {
-    grid-column: 1;
-    grid-row: 1 / span 6;
+  .feature-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .proof.is-current img {
-    max-height: 48svh;
-  }
-
-  .proof-copy,
   .service-list li,
   .stack-list,
   .contact-row,
@@ -539,17 +572,13 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .proof-links {
-    justify-content: start;
-  }
-
   .project-index a {
-    grid-template-columns: 4.4rem minmax(0, 1fr);
+    grid-template-columns: 6.4rem minmax(0, 1fr);
   }
 
-  .project-index img {
-    width: 4.4rem;
-    height: 4.4rem;
+  .cover-frame {
+    width: 6.4rem;
+    height: 6.4rem;
   }
 }
 
