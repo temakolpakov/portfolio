@@ -1,10 +1,12 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { WorkReel } from "../components/WorkReel";
 import { getProject, projectKind, projectShots, projects } from "../data/projects";
 import { site } from "../data/site";
 
 export function ProjectPage() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const project = slug ? getProject(slug) : undefined;
 
   useEffect(() => {
@@ -29,26 +31,26 @@ export function ProjectPage() {
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const shots = projectShots(project);
-  const others = projects.filter((item) => item.slug !== project.slug);
-
   return (
     <main className="project-page">
       <p className="back-link">
-        <Link to="/#works">Все работы</Link>
+        <Link to="/#works" viewTransition>
+          Все работы
+        </Link>
       </p>
 
-      <article className="issue issue-page">
-        <p className="issue-kind">{projectKind(project)}</p>
+      <article className="record">
+        <p className="stage-kind">{projectKind(project)}</p>
         <h1>{project.name}</h1>
-        <p className="issue-brief">{project.brief}</p>
+        <p className="stage-brief">{project.brief}</p>
         <p>{project.summary}</p>
         <h2>Возможности</h2>
-        <ul>
+        <ul className="feature-list">
           {project.features.map((feature) => (
             <li key={feature}>{feature}</li>
           ))}
         </ul>
-        <a className="button" href={site.telegramHref}>
+        <a className="action" href={site.telegramHref}>
           Написать в Telegram
         </a>
       </article>
@@ -63,25 +65,24 @@ export function ProjectPage() {
         </section>
       ) : null}
 
-      <section className="catalog" aria-labelledby="other-works">
-        <div className="catalog-bar">
-          <h2 id="other-works">Другие работы</h2>
-        </div>
-        <ul className="slip-grid">
-          {others.map((item) => (
-            <li key={item.slug}>
-              <Link to={`/projects/${item.slug}`}>
-                <span className="slip-name">{item.name}</span>
-                <span className="slip-brief">{item.brief}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <section className="band" aria-labelledby="other-works">
+        <h2 id="other-works">Другие работы</h2>
+        <WorkReel
+          items={projects}
+          selectedSlug={project.slug}
+          onSelect={(nextSlug) => navigate(`/projects/${nextSlug}`)}
+          onOpen={(nextSlug) => navigate(`/projects/${nextSlug}`)}
+          label="Другие работы"
+        />
       </section>
 
       <nav className="project-pager" aria-label="Соседние проекты">
-        <Link to={`/projects/${previous.slug}`}>Предыдущий: {previous.name}</Link>
-        <Link to={`/projects/${next.slug}`}>Следующий: {next.name}</Link>
+        <Link to={`/projects/${previous.slug}`} viewTransition>
+          {previous.name}
+        </Link>
+        <Link to={`/projects/${next.slug}`} viewTransition>
+          {next.name}
+        </Link>
       </nav>
     </main>
   );

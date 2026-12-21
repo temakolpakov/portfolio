@@ -4,6 +4,8 @@
 
 Старый код FastAPI остаётся в `app/` и для нового сайта не используется.
 
+Этот вариант — кинетическая сцена с движущейся лентой работ.
+
 ## Локально
 
 ```bash
@@ -12,12 +14,6 @@ npm ci
 npm run dev
 ```
 
+Сайт открывается на [http://localhost:8083](http://localhost:8083).
+
 Сборка: `npm run build`. Просмотр сборки: `npm run preview`.
-
-## Docker
-
-```bash
-docker compose up --build
-```
-
-Сайт открывается на [http://localhost:8080](http://localhost:8080).
