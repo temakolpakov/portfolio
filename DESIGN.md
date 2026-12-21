@@ -1,50 +1,50 @@
 # Design
 
+Variant «spacious»: a soft trail through the work.
+
 ## Direction contract
 
-THESIS: The first screen is a dense catalog of all 15 works, grouped by the kind of job a client remembers. Choosing a slip opens that issue in place, and the other slips stay on screen. It refuses the green field, the contents page, the split hero, and a photo grid of generic covers.
+THESIS: One path through all 15 works. The visitor follows a single soft line from Artem's name, past round project covers, to the contact. It refuses the boxed catalog grid, the green field, the card gallery and the generic split hero.
 
-OWN-WORLD: Cool carbon sheet `#d5dde6`, ink `#1b2430`, open slip `#f3f6f8`. Type is Figtree. Each slip carries the project name, its kind, and its brief. The open issue is an ink block. No cover tiles, no logo row, no giant empty field.
+OWN-WORLD: Snow ground `#f3f6f9`, a wide pale trail `#e2eaf2`, ink `#16202b`, one blue `#1f74bd` for the walked line and the Telegram action. Every shape is round: discs for covers, pills for controls, a large frost disc `#e6eff8` for the contact. Each disc casts a soft shadow in its own cover colour.
 
-STORY: A client sees who Artem is, scans many named projects at once, narrows them by bots, backends, panels, or systems, opens one record, and writes on Telegram or by email.
+STORY: The visitor sees who Artem is and what he builds, walks the trail by scrolling, opens any work, steps to the next one, and writes on Telegram or by email where the trail ends.
 
-FIRST VIEWPORT: A compact mast holds the name, section links, and Telegram. Under it, the role and one sentence. Kind filters sit on one line. The open issue «Запись на волейбол» is a short ink band with its brief and a link. The catalog of the other works fills the rest of the screen as tight slips. The first screen carries no photographs.
+FIRST VIEWPORT: On a wide screen the name is set large on the left, ending in a blue dot. The trail leaves that dot and reaches the first disc (МТС) on the right. Under the name: one sentence, experience, the Telegram pill and three service pills. On a phone the first disc peeks at the bottom after the word «Работы».
 
-FORM: Edition, Taste Skill seed 1859342270, print guide. The three-column opening with a large empty archive was ruled out because the brief asks for many projects and little empty space. Figtree stays: the shipped file draws Cyrillic. Impeccable concept-seed did not roll: it stopped on a telemetry question that was not answered for the user. seed: none (unavailable).
+FORM: Taste Skill, portfolio, `proofs` (seed 1012962560): one large work, the rest reachable by sight and by name. Translated into a trail of discs of three sizes. Impeccable concept-seed did not roll: it stopped on a telemetry question that was not answered for the user. seed: none (unavailable).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 ## World
 
-A client reads this on a laptop or a phone in ordinary daylight, looking for a job that already exists, then writes. The page is a carbon catalog sheet: cool grey ground, dark ink, and one open issue.
-
-Physical scene: daylight, a phone or a laptop, a decision to write.
+A client opens the site on a laptop or a phone in daylight, decides whether Artem has built something like their job, and writes. Light ground, because the covers carry all the colour and need a quiet field.
 
 ## Colors
 
-- Carbon sheet `#d5dde6` carries the catalog and the reading bands.
-- Ink `#1b2430` carries text, the mast rule, and the open issue.
-- Open slip `#f3f6f8` is the text on the ink issue and the fill of the write action on ink.
-- Kind labels and briefs stay in ink. Secondary lines use the same ink, not gray.
+- Snow `#f3f6f9`: the page.
+- Trail `#e2eaf2`: the wide line under the discs.
+- Ink `#16202b` for text; soft ink `#566373` for second lines (5.7:1 on snow).
+- Blue `#1f74bd`: the walked part of the trail, dots, focus rings and the primary pill (white text, 5:1).
+- Frost `#e6eff8`: the contact disc and quiet hover fills.
+- Tone per project (in `frontend/src/data/path.ts`): only for the disc shadow.
 
 ## Typography
 
-Figtree for every role, weight 560 on names, tracking -0.015em on the open issue title. The public copy is Russian, and the shipped Figtree file draws those letters.
-
-The open project name is the largest type in the catalog. Slip names stay close to reading size so many works fit. No uppercase labels, no section numbers.
+Unbounded Variable at weight 300 for the name, the contact heading and project titles, tracking -0.03em to -0.035em. Onest Variable for everything else. Both draw Cyrillic and ship from Fontsource. No uppercase labels, no eyebrows, no section numbers.
 
 ## Layout
 
-The mast is one short row. The catalog is the page. Slips sit in three columns on a wide screen, two on a narrow one, and one on a phone. Each slip shows the name, the kind, and the brief. A kind filter hides the other groups and keeps the current choice if it still matches.
+The home page is one column with three parts: opening, trail, contact. Discs come in three sizes (`--d-l`, `--d-m`, `--d-s`) and sit at a horizontal position `x` from 0 to 1. The label sits beside the disc on the open side, on a snow pill so the trail can pass under it. The SVG trail is measured from the real disc centres and redrawn on resize. Volleyball carries its two Telegram screens next to its disc.
 
-A project page keeps the mast, then the record, its features, and the same dense catalog of the other works. Volleyball is the only project that shows images: the two Telegram screens, whole, at their own proportion.
+On a phone, discs alternate between the two edges and labels fill the space between.
 
-On a phone the open issue stays above the slips. The menu folds behind «Меню».
+A project page is a large disc with the title, kind, position on the trail, one summary line, features as pills, and two actions. Then screens if any, then the next work as a disc, a link back, and a row of 15 small discs for the whole trail.
 
 ## Motion
 
-Choosing a slip or a filter replaces the issue immediately. Keyboard selection does not animate. Press scales a control to 0.97. Hover styles only on fine pointers. Reduced motion changes nothing further, because selection does not move.
+The walked line follows scroll. Discs rise 24px and fade in once as they enter. Project hero rises on open. Hover lifts a disc 6px on fine pointers only. Press scales to 0.97. Ease `cubic-bezier(0.23, 1, 0.32, 1)`. Reduced motion: the line is drawn whole, discs are shown at once, and the project hero only fades.
 
 ## Do not
 
-No green field, no contents sheet, no split hero, no pale editorial ground, no cover gallery, no invented project facts, no logo row. Do not crop the volleyball screens.
+No square tiles, no grid of cards, no hard rules or boxes, no long paragraphs on the home page, no invented project facts, no cropped Telegram screens.
