@@ -4,7 +4,11 @@
 
 Старый код FastAPI остаётся в `app/` и для нового сайта не используется.
 
-## Локально
+## Вариант «Воздушная почта»
+
+Запустите один из вариантов ниже и откройте [http://localhost:8087](http://localhost:8087).
+
+### Локально
 
 ```bash
 cd frontend
@@ -12,12 +16,11 @@ npm ci
 npm run dev
 ```
 
-Сборка: `npm run build`. Просмотр сборки: `npm run preview`.
+Сборка: `npm run build`. Проверка кода: `npm run lint`.
+Чтобы посмотреть сборку, остановите сервер разработки и запустите `npm run preview`.
 
-## Docker
+### Docker
 
 ```bash
 docker compose up --build
 ```
-
-Сайт открывается на [http://localhost:8080](http://localhost:8080).
