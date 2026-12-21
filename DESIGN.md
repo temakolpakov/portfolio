@@ -2,38 +2,49 @@
 
 ## Direction contract
 
-THESIS: The first screen is a courtyard of the work: two project covers face a path that holds the name, the offer, and the write action. It refuses a pale contents page, a giant-name hero, and empty bands.
+THESIS: The first screen opens one real project record and faces it with the other works. Choosing a name replaces the record in place. It refuses a photo gallery, a split hero, a contents cover, and a pale editorial sheet.
 
-OWN-WORLD: Court `#241c16`, path ink `#f4efe6`, plate `#fffdf8`, next field `#efe6d6`, field ink `#1c1915`, rule `#d9cfc0`. Covers sit whole on plates. Display is Unbounded, text is Onest.
+OWN-WORLD: Confirmation green `#359745` from the volleyball payment screen, chat black `#1a1a1a`, chat white `#f3f3f1`. Type is Onest. The open record is large type. The collection is names with their briefs. The current name is outlined. No cover tiles, no tech-logo row.
 
-STORY: A client sees two real covers, reads that Artem builds Telegram bots and Python backends, opens a project or writes, then scans all 15 works, the services, and the stack without leaving the facts. Later sections stay filled: about facts sit beside the longer text, one project keeps its screenshots next to the description, and both contact addresses are set large.
+STORY: A client sees what Artem builds, opens a named project, reads its features, sees the volleyball bot screens, and writes on Telegram or by email.
 
-FIRST VIEWPORT: Left cover, central path with name, role, one sentence, section links, and «Написать в Telegram», right cover of the next project. The shelf of all 15 covers starts immediately below.
+FIRST VIEWPORT: The name sits in the center, with section links balanced on its sides. Under it, the role, one sentence, and «Написать в Telegram». The open record «Запись на волейбол» sits in large type with its brief and features. The 15 project names fill the rest of the field. The first screen carries no photographs.
 
-FORM: Courtyard, Taste Skill seed 2424996064. Impeccable concept-seed did not roll: it stopped on a telemetry question that was not answered for the user. seed: none (unavailable).
+FORM: Field, Taste Skill seed 1891537918, signal guide. The three-column opening and the white page were ruled out: the brief forbids a split hero and a pale editorial look. Familjen Grotesk was ruled out because the shipped subset has no Cyrillic. Impeccable concept-seed did not roll: it stopped on a telemetry question that was not answered for the user. seed: none (unavailable).
 
-FINISH: Desktop 1440 and phone 390 were checked on the courtyard, the shelf, about, services, one project, and contact. Covers stay whole, including MTS. Shipping screenshots live with the project media.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 ## World
 
-A courtyard. Two views face inward and leave a path. The path carries the person and the next step. The views are project covers, shown whole. Choosing another project replaces the left view and slides the following cover onto the right. The shelf under the courtyard keeps every cover, name, and brief visible together.
+A client reads this on a laptop or a phone in ordinary daylight, looking for a project that already exists, then writes. The page uses the two colors of the one screenshot that shows the work: the chat black and the payment green.
 
-Anybody and Instrument Sans were named by the courtyard draw. They are not used: the public copy is Russian, and the shipped faces are Unbounded and Onest, which carry Cyrillic.
+Physical scene: daylight, a phone or a laptop, a decision to write.
+
+## Colors
+
+- Field green `#359745` carries the opening and the collection. Text on it is chat black.
+- Chat black `#1a1a1a` carries the longer reading, the demonstration, and contact. Text on it is chat white.
+- Chat white `#f3f3f1` is the text on black and the fill of the write action on green.
+- The write action on black is the same green.
+
+## Typography
+
+Onest for every role. The Taste draw named Familjen Grotesk. The public copy is Russian, and that face does not carry Cyrillic, so Onest stays.
+
+The open project name is the largest type on the page. Section headings are smaller. Body stays at reading size. No uppercase labels, no section numbers.
 
 ## Layout
 
-Every project image uses `object-fit: contain` inside a fixed plate. Nothing is cropped to fill a shape.
+The name is centered. Links sit on both sides of it. The open record faces the project names. The names are the collection, not a ruled contents list, and no picture sits beside the copy.
 
-On a phone the selected cover comes first, then the path, then the next cover. The shelf becomes two columns, each cover whole.
+A project page keeps the same mast, then the record, its features, and the neighboring names. Volleyball is the only project that shows images: the two Telegram screens, whole, at their own proportion.
 
-The shelf of 15 covers follows the courtyard on the light field. About pairs the three short facts with the longer paragraphs across the full width. One project keeps its screenshots beside the description. Contact sets both addresses on plates. No section leaves a wide empty field.
-
-Library notes, not copies: portale suggested a framed opening that leads into the next view; Shelf suggested a dense field of works where a choice changes the featured view; paper widgets suggested that every region hold a real fact. Glass, desert, mint folders, weather tiles, and Pro prompts were not used.
+On a phone the record comes first, then the nearest matches, then the collection. The menu folds behind «Меню».
 
 ## Motion
 
-Changing the selected project slides the incoming cover in 220ms with ease-out. Press scales a control to 0.97. Hover styles only on fine pointers; a shelf cover darkens its border and does not lift. Reduced motion replaces the cover immediately. Keyboard selection does not add a separate animation.
+Choosing a record replaces it immediately. Keyboard selection does not animate. Press scales a control to 0.97. Hover styles only on fine pointers. Reduced motion changes nothing further, because selection does not move.
 
 ## Do not
 
-No eyebrow labels, no section numbers, no nested cards, no invented project links, no drawn figure beside the project covers. Do not crop project covers. Do not copy a library template.
+No cover gallery, no split hero, no contents sheet, no pale editorial ground, no invented project facts, no logo row. Do not crop the volleyball screens.

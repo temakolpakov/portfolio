@@ -216,3 +216,44 @@ export const projects: Project[] = [
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
+
+export function projectKind(project: Project): string {
+  const brief = project.brief.toLowerCase();
+  if (brief.includes("панел")) {
+    return "Админ-панель";
+  }
+  if (brief.includes("бекенд")) {
+    return "Бекенд";
+  }
+  if (brief.includes("бот")) {
+    return "Бот";
+  }
+  return "Система";
+}
+
+export function nearbyLabel(project: Project): string {
+  const kind = projectKind(project);
+  if (kind === "Бот") {
+    return "Другие боты";
+  }
+  if (kind === "Бекенд") {
+    return "Другие бекенд-проекты";
+  }
+  if (kind === "Админ-панель") {
+    return "Другие панели";
+  }
+  return "Другие системы";
+}
+
+export function nearestProjects(slug: string, count = 3): Project[] {
+  const current = getProject(slug);
+  if (!current) {
+    return [];
+  }
+  const kind = projectKind(current);
+  return projects.filter((project) => project.slug !== slug && projectKind(project) === kind).slice(0, count);
+}
+
+export function projectShots(project: Project): { src: string; alt: string }[] {
+  return project.gallery.filter((image) => image.src.endsWith(".PNG"));
+}
