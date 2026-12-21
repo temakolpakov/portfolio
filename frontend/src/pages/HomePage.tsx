@@ -3,12 +3,21 @@ import { Link, useLocation } from "react-router-dom";
 import { projects } from "../data/projects";
 import { aboutLong, aboutPoints, services, site, stack } from "../data/site";
 
+const pathLinks = [
+  { href: "#about", label: "Обо мне" },
+  { href: "#services", label: "Услуги" },
+  { href: "#projects", label: "Проекты" },
+  { href: "#contact", label: "Контакты" },
+];
+
 export function HomePage() {
   const [selectedSlug, setSelectedSlug] = useState(projects[0].slug);
-  const selected = useMemo(
-    () => projects.find((project) => project.slug === selectedSlug) ?? projects[0],
-    [selectedSlug],
+  const selectedIndex = Math.max(
+    0,
+    projects.findIndex((project) => project.slug === selectedSlug),
   );
+  const selected = projects[selectedIndex] ?? projects[0];
+  const facing = projects[(selectedIndex + 1) % projects.length];
   const location = useLocation();
 
   useLayoutEffect(() => {
@@ -57,23 +66,9 @@ export function HomePage() {
 
   const chooseProject = (slug: string) => {
     setSelectedSlug(slug);
-    if (!window.matchMedia("(max-width: 760px)").matches) {
-      return;
-    }
-    const stage = document.querySelector(".opening-stage");
-    const header = document.querySelector(".site-header");
-    if (!stage) {
-      return;
-    }
-    const gap = (header?.getBoundingClientRect().height ?? 0) + 12;
-    const rect = stage.getBoundingClientRect();
-    const fullyVisible = rect.top >= gap && rect.bottom <= window.innerHeight - 8;
-    if (fullyVisible) {
-      return;
-    }
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({
-      top: window.scrollY + rect.top - gap,
+    document.querySelector(".courtyard")?.scrollIntoView({
+      block: "start",
       behavior: reduceMotion ? "auto" : "smooth",
     });
   };
@@ -86,26 +81,75 @@ export function HomePage() {
     const index = projects.findIndex((project) => project.slug === focusedSlug);
     const next = projects[(index + direction + projects.length) % projects.length];
     chooseProject(next.slug);
-    document.getElementById(`project-choice-${next.slug}`)?.focus();
+    document.getElementById(`project-choice-${next.slug}`)?.focus({ preventScroll: true });
   };
+
+  const selectedFacts = useMemo(
+    () => `${selected.brief}. ${selected.summary}`,
+    [selected.brief, selected.summary],
+  );
 
   return (
     <main>
-      <section className="opening" aria-labelledby="hero-title">
-        <div className="opening-id">
+      <section className="courtyard" aria-labelledby="hero-title">
+        <figure className="court-view court-left">
+          <div className="court-plate">
+            <img key={selected.slug} src={selected.cover} alt={selected.coverAlt} />
+          </div>
+          <figcaption>
+            <Link to={`/projects/${selected.slug}`}>{selected.name}</Link>
+            <span>{selected.brief}</span>
+          </figcaption>
+        </figure>
+
+        <div className="court-path">
+          <nav className="court-links" aria-label="Разделы на первом экране">
+            {pathLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <h1 id="hero-title">{site.name}</h1>
           <p className="role">{site.role}</p>
-          <p className="opening-lead">{aboutPoints[2]}</p>
+          <p className="court-lead">{aboutPoints[2]}</p>
+          <p className="court-choice">{selectedFacts}</p>
+          <div className="court-action">
+            <a className="button" href={site.telegramHref}>
+              <span>Написать в Telegram</span>
+            </a>
+            <a href="#projects">Смотреть проекты</a>
+          </div>
         </div>
-        <div
-          className="opening-names"
-          role="list"
+
+        <figure className="court-view court-right">
+          <button
+            className="court-plate court-advance"
+            type="button"
+            onClick={() => chooseProject(facing.slug)}
+          >
+            <img key={facing.slug} src={facing.cover} alt={facing.coverAlt} />
+          </button>
+          <figcaption>
+            <Link to={`/projects/${facing.slug}`}>{facing.name}</Link>
+            <span>{facing.brief}</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="section shelf" id="projects">
+        <div className="shelf-head">
+          <h2>Проекты</h2>
+          <p>{projects.length} работ на сайте. Обложка целиком, имя и короткое описание.</p>
+        </div>
+        <ul
+          className="project-shelf"
           onKeyDown={(event) => {
-            if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+            if (event.key === "ArrowRight" || event.key === "ArrowDown") {
               event.preventDefault();
               moveSelection(1);
             }
-            if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+            if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
               event.preventDefault();
               moveSelection(-1);
             }
@@ -114,53 +158,40 @@ export function HomePage() {
           {projects.map((project) => {
             const current = project.slug === selected.slug;
             return (
-              <div key={project.slug} role="listitem">
+              <li key={project.slug}>
                 <button
                   id={`project-choice-${project.slug}`}
                   type="button"
                   className={current ? "is-current" : undefined}
-                  aria-current={current ? "true" : undefined}
+                  aria-pressed={current}
                   onClick={() => chooseProject(project.slug)}
                 >
-                  {project.name}
+                  <span className="cover-frame">
+                    <img src={project.cover} alt="" />
+                  </span>
+                  <strong>{project.name}</strong>
+                  <em>{project.brief}</em>
                 </button>
-              </div>
+                <Link to={`/projects/${project.slug}`}>Открыть проект</Link>
+              </li>
             );
           })}
-        </div>
-        <div className="opening-stage">
-          <figure className="opening-sample">
-            <div className="opening-plate">
-              <img key={selected.slug} src={selected.cover} alt={selected.coverAlt} />
-            </div>
-            <figcaption>
-              <Link to={`/projects/${selected.slug}`}>{selected.name}</Link>
-              <span>{selected.brief}</span>
-            </figcaption>
-          </figure>
-          <div className="opening-action">
-            <a className="button" href="#contact">
-              Написать
-            </a>
-            <a href="#projects">Смотреть проекты</a>
-          </div>
-        </div>
+        </ul>
       </section>
 
       <section className="section about" id="about">
         <h2>Обо мне</h2>
-        <ul className="about-points">
-          {aboutPoints.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="section about-more" id="approach" aria-label="Обо мне, подробнее">
-        <div className="about-long">
-          {aboutLong.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div className="about-board">
+          <ul className="about-points">
+            {aboutPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          <div className="about-long" id="approach">
+            {aboutLong.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -170,7 +201,10 @@ export function HomePage() {
           {services.map((service) => (
             <li key={service.title}>
               <h3>{service.title}</h3>
-              <p>{service.text}</p>
+              <div>
+                <p>{service.text}</p>
+                <Link to={`/projects/${service.projectSlug}`}>{service.example}</Link>
+              </div>
             </li>
           ))}
         </ul>
@@ -192,35 +226,24 @@ export function HomePage() {
       </section>
 
       <section className="section lead-work" id="lead-work">
-        <h2>{projects[1].name}</h2>
-        <p>{projects[1].summary}</p>
+        <div className="lead-copy">
+          <h2>{projects[1].name}</h2>
+          <p>{projects[1].brief}</p>
+          <p>{projects[1].summary}</p>
+          <ul className="lead-features">
+            {projects[1].features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <Link className="text-link" to={`/projects/${projects[1].slug}`}>
+            Открыть проект
+          </Link>
+        </div>
         <div className="lead-shots">
           {projects[1].gallery.slice(1).map((image) => (
             <img key={image.src} src={image.src} alt={image.alt} />
           ))}
         </div>
-        <Link className="text-link" to={`/projects/${projects[1].slug}`}>
-          Открыть проект
-        </Link>
-      </section>
-
-      <section className="section" id="projects">
-        <h2>Проекты</h2>
-        <ul className="project-index">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <Link to={`/projects/${project.slug}`}>
-                <span className="cover-frame">
-                  <img src={project.cover} alt="" />
-                </span>
-                <span>
-                  <strong>{project.name}</strong>
-                  <em>{project.brief}</em>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="section contact" id="contact">

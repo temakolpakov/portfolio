@@ -33,38 +33,38 @@ export function ProjectPage() {
         <h1>{project.name}</h1>
         <p>{project.brief}</p>
       </header>
-      <div className="project-gallery">
-        {covers.map((image) => (
-          <figure key={image.src} className="project-cover">
-            <img src={image.src} alt={image.alt} />
-          </figure>
-        ))}
-        {phoneShots.length > 0 ? (
-          <div className="phone-shots">
-            {phoneShots.map((image) => (
-              <img key={image.src} src={image.src} alt={image.alt} />
-            ))}
-          </div>
-        ) : null}
-      </div>
-      <section className="project-copy">
-        <p>{project.summary}</p>
-        <h2>Возможности</h2>
-        <ul>
-          {project.features.map((feature) => (
-            <li key={feature}>{feature}</li>
+      <div className="project-stage">
+        <div className="project-gallery">
+          {covers.map((image) => (
+            <figure key={image.src} className="project-cover">
+              <img src={image.src} alt={image.alt} />
+            </figure>
           ))}
-        </ul>
-      </section>
+        </div>
+        <section className="project-copy">
+          <p>{project.summary}</p>
+          <h2>Возможности</h2>
+          <ul>
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <a className="button" href={site.telegramHref}>
+            Написать в Telegram
+          </a>
+        </section>
+      </div>
+      {phoneShots.length > 0 ? (
+        <div className="phone-shots">
+          {phoneShots.map((image) => (
+            <img key={image.src} src={image.src} alt={image.alt} />
+          ))}
+        </div>
+      ) : null}
       <nav className="project-pager" aria-label="Соседние проекты">
         <Link to={`/projects/${previous.slug}`}>Предыдущий: {previous.name}</Link>
         <Link to={`/projects/${next.slug}`}>Следующий: {next.name}</Link>
       </nav>
-      <p className="project-contact">
-        <a className="button" href={site.telegramHref}>
-          Написать в Telegram
-        </a>
-      </p>
     </main>
   );
 }

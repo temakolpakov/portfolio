@@ -26,14 +26,20 @@ export const services = [
   {
     title: "Разработка ботов в Телеграм",
     text: "Я разрабатываю ботов для телеграма любой сложности",
+    example: "Запись на волейбол",
+    projectSlug: "volleyball",
   },
   {
     title: "Backend разработка",
     text: "Я разрабатываю backend для ваших проектов",
+    example: "Интернет-магазин Casher",
+    projectSlug: "casher",
   },
   {
     title: "Админ-панели",
     text: "Я разрабатываю админ-панели для ваших проектов",
+    example: "Веб-панель для управления контентом",
+    projectSlug: "content-panel",
   },
 ] as const;
 
