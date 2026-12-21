@@ -1,0 +1,15 @@
+.git
+.idea
+.agents
+.cursor
+.taste-skill
+.impeccable
+venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.DS_Store
+app
+migrations
+requirements.txt
+*.md
