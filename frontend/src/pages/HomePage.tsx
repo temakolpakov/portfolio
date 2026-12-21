@@ -1,268 +1,268 @@
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { projectKind, projects, type Project } from "../data/projects";
-import { aboutLong, aboutPoints, services, site, stack } from "../data/site";
+import { ProjectMedallion } from "../components/ProjectMedallion";
+import { getProject, projectKind, projects, type Project } from "../data/projects";
+import { services, site, stack } from "../data/site";
 
-const selectionKey = "portfolio-selected";
-const filterKey = "portfolio-filter";
+const filterOptions = [
+  { id: "all", label: "Все 15" },
+  { id: "Бот", label: "Боты" },
+  { id: "Бекенд", label: "Бекенд" },
+  { id: "Система", label: "Системы" },
+  { id: "Админ-панель", label: "Админ-панели" },
+] as const;
 
-const kinds = ["Бот", "Бекенд", "Админ-панель", "Система"] as const;
-const kindTitles: Record<(typeof kinds)[number], string> = {
-  Бот: "Боты",
-  Бекенд: "Бекенд",
-  "Админ-панель": "Админ-панели",
-  Система: "Системы",
-};
+type FilterId = (typeof filterOptions)[number]["id"];
 
-function readSelection(): string {
-  const saved = sessionStorage.getItem(selectionKey);
-  if (saved && projects.some((project) => project.slug === saved)) {
-    return saved;
-  }
-  return "volleyball";
+function ArrowIcon() {
+  return (
+    <svg
+      className="icon-arrow"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
-function readFilter(): string {
-  const saved = sessionStorage.getItem(filterKey);
-  if (saved === "all" || kinds.includes(saved as (typeof kinds)[number])) {
-    return saved ?? "all";
-  }
-  return "all";
+function TelegramIcon() {
+  return (
+    <svg
+      className="icon-contact"
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M20.6 4.4L3.4 11.1C2.6 11.4 2.6 12.5 3.4 12.8L7.8 14.3L17.4 8.2C17.8 7.9 18.2 8.4 17.8 8.8L10.3 15.7L10 20.1C10 20.7 10.7 21 11.2 20.6L13.7 18.2L17.9 21.2C18.6 21.7 19.5 21.3 19.7 20.5L22 5.6C22.2 4.7 21.4 4.1 20.6 4.4Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
-function grouped(list: Project[]) {
-  return kinds
-    .map((kind) => ({
-      kind,
-      title: kindTitles[kind],
-      items: list.filter((project) => projectKind(project) === kind),
-    }))
-    .filter((group) => group.items.length > 0);
+function MailIcon() {
+  return (
+    <svg
+      className="icon-contact"
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="3"
+        y="5"
+        width="18"
+        height="14"
+        rx="3.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M4.5 7.5L12 13L19.5 7.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 export function HomePage() {
-  const [selectedSlug, setSelectedSlug] = useState(readSelection);
-  const [filter, setFilter] = useState(readFilter);
+  const [activeFilter, setActiveFilter] = useState<FilterId>("all");
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
   const location = useLocation();
 
-  const visible = useMemo(
-    () => (filter === "all" ? projects : projects.filter((project) => projectKind(project) === filter)),
-    [filter],
-  );
-  const selected = visible.find((project) => project.slug === selectedSlug) ?? visible[0] ?? projects[1];
-  const groups = grouped(visible);
-
-  useLayoutEffect(() => {
-    let settleUntil = 0;
-
-    const scrollToHash = () => {
-      const id = window.location.hash.replace(/^#/, "");
-      if (!id) {
-        return;
-      }
-      document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "auto" });
-    };
-
-    const settle = () => {
-      settleUntil = Date.now() + 2000;
-      scrollToHash();
-    };
-
-    const onAssetReady = () => {
-      if (Date.now() <= settleUntil) {
-        scrollToHash();
-      }
-    };
-
-    settle();
-    window.addEventListener("hashchange", settle);
-
-    const pending = Array.from(document.images).filter((image) => !image.complete);
-    pending.forEach((image) => {
-      image.addEventListener("load", onAssetReady);
-      image.addEventListener("error", onAssetReady);
-    });
-
-    return () => {
-      window.removeEventListener("hashchange", settle);
-      pending.forEach((image) => {
-        image.removeEventListener("load", onAssetReady);
-        image.removeEventListener("error", onAssetReady);
-      });
-    };
-  }, [location.hash, location.pathname]);
-
-  const chooseProject = (slug: string) => {
-    setSelectedSlug(slug);
-    sessionStorage.setItem(selectionKey, slug);
-    document.getElementById("open-issue")?.scrollIntoView({ block: "nearest", behavior: "auto" });
-  };
-
-  const chooseFilter = (next: string) => {
-    setFilter(next);
-    sessionStorage.setItem(filterKey, next);
-    const nextVisible = next === "all" ? projects : projects.filter((project) => projectKind(project) === next);
-    if (!nextVisible.some((project) => project.slug === selectedSlug) && nextVisible[0]) {
-      chooseProject(nextVisible[0].slug);
+  const visibleProjects = useMemo(() => {
+    if (activeFilter === "all") {
+      return projects;
     }
-  };
+    return projects.filter((project) => projectKind(project) === activeFilter);
+  }, [activeFilter]);
 
-  const moveSelection = (direction: 1 | -1) => {
-    const focusedId = document.activeElement instanceof HTMLElement ? document.activeElement.id : "";
-    const focusedSlug = focusedId.startsWith("work-") ? focusedId.slice("work-".length) : selected.slug;
-    const index = visible.findIndex((project) => project.slug === focusedSlug);
-    const next = visible[(index + direction + visible.length) % visible.length];
-    chooseProject(next.slug);
-    document.getElementById(`work-${next.slug}`)?.focus({ preventScroll: true });
-  };
+  useEffect(() => {
+    const id = location.hash.replace(/^#/, "");
+    if (!id) {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }, [location.hash, location.pathname]);
 
   return (
     <main className="home-page">
-      <section className="intro" aria-labelledby="hero-title">
-        <h1 id="hero-title">{site.role}</h1>
-        <p>{aboutPoints[2]}</p>
-      </section>
-
-      <section className="catalog" id="works" aria-labelledby="works-title">
-        <div className="catalog-bar">
-          <h2 id="works-title">Работы</h2>
-          <div className="filters" role="group" aria-label="Вид работы">
-            <button type="button" aria-pressed={filter === "all"} onClick={() => chooseFilter("all")}>
-              Все
-            </button>
-            {kinds.map((kind) => (
-              <button key={kind} type="button" aria-pressed={filter === kind} onClick={() => chooseFilter(kind)}>
-                {kindTitles[kind]}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <article className="issue" id="open-issue" aria-live="polite">
-          <p className="issue-kind">{projectKind(selected)}</p>
-          <h3>{selected.name}</h3>
-          <p className="issue-brief">{selected.brief}</p>
-          <p>{selected.summary}</p>
-          <div className="issue-actions">
-            <Link className="button" to={`/projects/${selected.slug}`}>
-              Открыть проект
-            </Link>
-            <a className="text-link" href={site.telegramHref}>
-              Написать в Telegram
-            </a>
-          </div>
-        </article>
-
-        <div
-          className="slips"
-          onKeyDown={(event) => {
-            if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-              event.preventDefault();
-              moveSelection(1);
-            }
-            if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-              event.preventDefault();
-              moveSelection(-1);
-            }
-          }}
-        >
-          {groups.map((group) => (
-            <section className="slip-group" key={group.kind} aria-label={group.title}>
-              {filter === "all" ? <h3>{group.title}</h3> : null}
-              <ul>
-                {group.items.map((project) => (
-                  <li key={project.slug}>
-                    <button
-                      id={`work-${project.slug}`}
-                      type="button"
-                      className={project.slug === selected.slug ? "is-current" : undefined}
-                      aria-pressed={project.slug === selected.slug}
-                      onClick={() => chooseProject(project.slug)}
-                    >
-                      <span className="slip-name">{project.name}</span>
-                      <span className="slip-brief">{project.brief}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+      <section className="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" className="hero__title">
+          {site.name}
+        </h1>
+        <p className="hero__lead">
+          Пишу на Python — создаю Telegram-ботов, backend и админ-панели.
+        </p>
+        <p className="hero__meta">6 лет опыта · более 50 проектов</p>
+        <div className="hero__actions">
+          <a
+            className="pill-button pill-button--primary"
+            href={site.telegramHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Написать в Telegram
+          </a>
+          <a className="quiet-link" href={site.emailHref}>
+            {site.email}
+          </a>
         </div>
       </section>
 
-      <section className="band" id="services">
-        <h2>Услуги</h2>
-        <ul className="service-list">
-          {services.map((service) => (
-            <li key={service.title}>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <Link to={`/projects/${service.projectSlug}`}>{service.example}</Link>
+      <section className="works-section" id="works" aria-label="Проекты">
+        <div className="works-controls">
+          <div className="filter-bar" role="group" aria-label="Фильтр проектов по типу">
+            {filterOptions.map((option) => {
+              const isActive = activeFilter === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={isActive ? "filter-pill is-active" : "filter-pill"}
+                  aria-pressed={isActive}
+                  onClick={() => {
+                    setActiveFilter(option.id);
+                    setPreviewProject(null);
+                  }}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <p
+            className={previewProject ? "works-whisper is-visible" : "works-whisper"}
+            aria-live="polite"
+          >
+            {previewProject ? (
+              <>
+                <span className="works-whisper__name">{previewProject.name}</span>
+                <span className="works-whisper__sep" aria-hidden="true">
+                  —
+                </span>
+                <span>{previewProject.summary}</span>
+              </>
+            ) : (
+              "\u00A0"
+            )}
+          </p>
+        </div>
+
+        <ul className="capsule-cloud">
+          {visibleProjects.map((project) => (
+            <li key={project.slug} className="capsule-cloud__item">
+              <Link
+                className="project-capsule"
+                to={`/projects/${project.slug}`}
+                onMouseEnter={() => setPreviewProject(project)}
+                onMouseLeave={() => setPreviewProject((prev) => (prev?.slug === project.slug ? null : prev))}
+                onFocus={() => setPreviewProject(project)}
+                onBlur={() => setPreviewProject((prev) => (prev?.slug === project.slug ? null : prev))}
+              >
+                <ProjectMedallion project={project} size="md" decorative />
+                <span className="project-capsule__body">
+                  <span className="project-capsule__name">{project.name}</span>
+                  <span className="project-capsule__kind">{projectKind(project)}</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="band" id="about">
-        <h2>Обо мне</h2>
-        <ul className="about-points">
-          {aboutPoints.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
+      <section className="services-section" id="services" aria-labelledby="services-title">
+        <h2 id="services-title" className="section-title">
+          Услуги
+        </h2>
+
+        <ul className="service-ribbons">
+          {services.map((service) => {
+            const exampleProject = getProject(service.projectSlug);
+            return (
+              <li key={service.title} className="service-ribbon">
+                <div className="service-ribbon__copy">
+                  <h3 className="service-ribbon__title">{service.title}</h3>
+                  <p className="service-ribbon__text">{service.text}</p>
+                </div>
+                {exampleProject ? (
+                  <Link
+                    className="service-ribbon__example"
+                    to={`/projects/${exampleProject.slug}`}
+                  >
+                    <ProjectMedallion project={exampleProject} size="sm" decorative />
+                    <span>{service.example}</span>
+                    <ArrowIcon />
+                  </Link>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
-      </section>
 
-      <section className="band" id="approach">
-        <h2>Как я работаю</h2>
-        <div className="prose">
-          {aboutLong.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </section>
-
-      <section className="band" id="stack">
-        <h2>С чем я работаю</h2>
-        <ul className="stack-list">
+        <ul className="stack-ribbon" aria-label="Технологии">
           {stack.map((item) => (
-            <li key={item.name}>
-              <strong>{item.name}</strong>
-              <span>{item.note}</span>
+            <li key={item.name} className="stack-chip">
+              {item.name}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="band demonstration" id="demonstration">
-        <h2>{projects[1].name}</h2>
-        <p>{projects[1].summary}</p>
-        <div className="shots">
-          {projects[1].gallery
-            .filter((image) => image.src.endsWith(".PNG"))
-            .map((image) => (
-              <img key={image.src} src={image.src} alt={image.alt} />
-            ))}
-        </div>
-        <Link className="text-link" to="/projects/volleyball">
-          Открыть проект
-        </Link>
-      </section>
+      <section className="contact-section" id="contact" aria-labelledby="contact-title">
+        <div className="contact-sanctuary">
+          <h2 id="contact-title" className="contact-sanctuary__title">
+            Связаться со мной
+          </h2>
+          <p className="contact-sanctuary__lead">
+            Расскажите о задаче в Telegram или на почту — обсудим детали и сроки.
+          </p>
+          <a
+            className="pill-button pill-button--primary pill-button--large"
+            href={site.telegramHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Написать в Telegram
+          </a>
 
-      <section className="band contact" id="contact">
-        <h2>Связаться</h2>
-        <div className="contact-row">
-          <div>
-            <h3>Telegram</h3>
-            <p>{site.telegramLabel}</p>
-            <a className="button" href={site.telegramHref}>
-              Написать в Telegram
+          <div className="contact-links">
+            <a
+              className="contact-pill"
+              href={site.telegramHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <TelegramIcon />
+              <span>{site.telegramLabel}</span>
             </a>
-          </div>
-          <div>
-            <h3>Email</h3>
-            <p>{site.email}</p>
-            <a className="button" href={site.emailHref}>
-              Написать на почту
+            <a className="contact-pill" href={site.emailHref}>
+              <MailIcon />
+              <span>{site.email}</span>
             </a>
           </div>
         </div>

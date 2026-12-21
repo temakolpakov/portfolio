@@ -1,51 +1,103 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { site } from "../data/site";
 
-const links = [
+const navItems = [
   { href: "/#works", label: "Работы" },
   { href: "/#services", label: "Услуги" },
-  { href: "/#about", label: "Обо мне" },
   { href: "/#contact", label: "Связаться" },
-];
+] as const;
 
 export function SiteHeader() {
-  const [open, setOpen] = useState(false);
+  const [openedLocation, setOpenedLocation] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+  const locationKey = `${location.pathname}${location.hash}`;
+  const menuOpen = openedLocation === locationKey;
+  const showBrand = !isHome || scrolled;
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 140);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = () => setOpenedLocation(null);
+  const toggleMenu = () => setOpenedLocation((prev) => (prev === locationKey ? null : locationKey));
 
   return (
-    <header className="mast">
-      <Link className="mast-name" to="/" onClick={() => setOpen(false)}>
-        {site.name}
-      </Link>
-      <nav className="mast-links" aria-label="Разделы">
-        {links.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
+    <header className={scrolled ? "site-header site-header--scrolled" : "site-header"}>
+      <div className="site-header__inner">
+        <Link
+          className={showBrand ? "site-brand" : "site-brand site-brand--quiet"}
+          to="/"
+          onClick={closeMenu}
+        >
+          {site.name}
+        </Link>
+
+        <nav className="site-nav" aria-label="Разделы сайта">
+          {navItems.map((item) => (
+            <a key={item.href} className="site-nav__link" href={item.href}>
+              {item.label}
+            </a>
+          ))}
+          <a
+            className="site-nav__cta"
+            href={site.telegramHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Telegram
           </a>
-        ))}
-        <a className="mast-write" href={site.telegramHref}>
-          Telegram
-        </a>
-      </nav>
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-expanded={open}
-        aria-controls="site-menu"
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? "Закрыть" : "Меню"}
-      </button>
-      <nav id="site-menu" className={open ? "mast-menu is-open" : "mast-menu"} aria-label="Разделы">
-        {links.map((link) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            {link.label}
+        </nav>
+
+        <div className="site-header__mobile-actions">
+          <a
+            className="site-nav__cta site-nav__cta--compact"
+            href={site.telegramHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Telegram
           </a>
-        ))}
-        <a href={site.telegramHref} onClick={() => setOpen(false)}>
-          Написать в Telegram
-        </a>
-      </nav>
+          <button
+            className="menu-button"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={toggleMenu}
+          >
+            {menuOpen ? "Закрыть" : "Меню"}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen ? (
+        <nav id="mobile-nav" className="mobile-drawer" aria-label="Мобильное меню">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              className="mobile-drawer__link"
+              href={item.href}
+              onClick={closeMenu}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            className="mobile-drawer__link mobile-drawer__link--accent"
+            href={site.emailHref}
+            onClick={closeMenu}
+          >
+            {site.email}
+          </a>
+        </nav>
+      ) : null}
     </header>
   );
 }
