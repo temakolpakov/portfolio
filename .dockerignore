@@ -1,0 +1,10 @@
+.git
+.idea
+venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.DS_Store
+app
+requirements.txt
+*.md
