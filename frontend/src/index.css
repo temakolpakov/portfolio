@@ -9,6 +9,7 @@
   --page: min(100%, 2360px);
   --gutter: clamp(20px, 3.2vw, 64px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --header: 66px;
   color-scheme: dark;
 }
 
@@ -162,7 +163,7 @@ p {
 }
 
 .split__head { grid-area: head; }
-.split .figure {
+.split .figure-run {
   grid-area: figure;
   align-self: center;
 }
@@ -255,6 +256,10 @@ h2 {
   }
 }
 
+.figure-run {
+  width: 100%;
+}
+
 .figure {
   display: flex;
   justify-content: center;
@@ -280,29 +285,16 @@ h2 {
   margin-inline: auto;
 }
 
-.figure img {
-  width: 100%;
-  height: auto;
-}
-
-.cursor-stack {
+.figure__layers {
   position: relative;
   width: 100%;
 }
 
-.cursor-stack__sizer {
-  visibility: hidden;
-}
-
-.cursor-layer {
+.figure__layer {
   position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate3d(0, 0, 0);
-}
-
-.hero .callout {
-  z-index: 5;
+  height: auto;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
 }
 
 #clients .figure__stage { --fit: 689 / 703; }
@@ -546,8 +538,15 @@ h2 {
 }
 
 @media (min-width: 861px) {
+  .track .section {
+    min-height: calc(100svh - var(--header));
+  }
+
+  .split {
+    align-content: center;
+  }
+
   .hero.section {
-    min-height: calc(100svh - 66px);
     padding-top: clamp(24px, 3.5vh, 48px);
     padding-bottom: clamp(24px, 3.5vh, 48px);
     align-content: center;
@@ -619,6 +618,10 @@ h2 {
 }
 
 @media (max-width: 860px) {
+  :root {
+    --header: 85px;
+  }
+
   .nav,
   .lead--desktop,
   .actions--desktop,
@@ -780,10 +783,43 @@ h2 {
   }
 }
 
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .track::after {
+    content: '';
+    display: block;
+    height: 60svh;
+  }
+
+  .track .section {
+    position: sticky;
+    top: var(--header);
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .split .figure-run::after {
+    content: '';
+    display: block;
+    height: 110px;
+  }
+
+  /* The page ends here: leave room for the figure to be seen apart before it assembles. */
+  #contact .figure-run::after {
+    display: none;
+  }
+
+  #contact .section {
+    min-height: calc(100svh - var(--header) - 140px);
+  }
+
+  .figure-run .figure {
+    position: sticky;
+    top: var(--header);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
   .btn:active { transform: none; }
-  .cursor-layer { transform: none !important; opacity: 1 !important; }
-  .hero .callout { opacity: 1 !important; }
 }

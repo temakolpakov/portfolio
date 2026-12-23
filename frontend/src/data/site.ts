@@ -1,8 +1,3 @@
-import clientsFigures from '../assets/art/clients-figures.png'
-import worksStack from '../assets/art/works-stack.png'
-import skillsCode from '../assets/art/skills-code.png'
-import contactMail from '../assets/art/contact-mail.png'
-
 export const contacts = {
   telegramLabel: 't.me/artem_kolpakov',
   telegramHref: 'https://t.me/artem_kolpakov',
@@ -92,22 +87,18 @@ export const skills = [
 
 export const art = {
   hero: {
-    alt: 'Разобранный металлический курсор из четырёх слоёв: сайт, заявка и база',
+    alt: 'Металлический курсор из четырёх слоёв: сайт, заявка и база собираются в одну стрелку',
   },
   clients: {
-    src: clientsFigures,
-    alt: 'Три металлические фигурки заказчиков на оранжевой пластине',
+    alt: 'Три металлические фигурки заказчиков',
   },
   works: {
-    src: worksStack,
-    alt: 'Три пластины: форма, таблица и чат',
+    alt: 'Металлическая рамка с двумя окнами: форма, таблица и чат',
   },
   skills: {
-    src: skillsCode,
-    alt: 'Металлические скобки кода над оранжевой пластиной',
+    alt: 'Металлические скобки кода',
   },
   contact: {
-    src: contactMail,
-    alt: 'Металлический конверт и разобранный курсор',
+    alt: 'Металлический конверт и курсор поверх него',
   },
 }
