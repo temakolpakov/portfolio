@@ -241,7 +241,7 @@ h2 {
 }
 
 .btn--wide {
-  width: min(100%, 360px);
+  width: min(100%, clamp(360px, 22vw, 520px));
   justify-content: space-between;
 }
 
@@ -271,7 +271,11 @@ h2 {
 
 .figure__stage {
   position: relative;
-  width: min(clamp(260px, 30vw, 680px), calc(100% - 220px));
+  width: min(
+    clamp(260px, 30vw, 680px),
+    calc(100% - 220px),
+    calc((100svh - 220px) * var(--fit, 1))
+  );
   max-width: 100%;
   margin-inline: auto;
 }
@@ -281,8 +285,17 @@ h2 {
   height: auto;
 }
 
+#clients .figure__stage { --fit: 689 / 703; }
+#works .figure__stage { --fit: 733 / 669; }
+#skills .figure__stage { --fit: 677 / 715; }
+#contact .figure__stage { --fit: 724 / 667; }
+
 .hero .figure__stage {
-  width: min(clamp(280px, 32vw, 700px), calc((100svh - 200px) * 589 / 793), calc(100% - 220px));
+  width: min(
+    clamp(280px, 32vw, 700px),
+    calc((100svh - 200px) * 589 / 793),
+    calc(100% - 220px)
+  );
   max-width: 100%;
 }
 
@@ -504,7 +517,7 @@ h2 {
 .contact-actions {
   flex-direction: column;
   align-items: stretch;
-  width: min(100%, 520px);
+  width: min(100%, clamp(360px, 22vw, 520px));
   margin-top: 8px;
 }
 
@@ -542,7 +555,7 @@ h2 {
 
   .figure__stage,
   .hero .figure__stage {
-    width: min(300px, calc(100% - 180px));
+    width: min(300px, calc(100% - 180px), calc((100svh - 220px) * var(--fit, 0.74)));
     margin-inline: auto;
   }
 }
@@ -562,6 +575,26 @@ h2 {
   .hero.section {
     padding-top: clamp(36px, 5vh, 72px);
     padding-bottom: clamp(36px, 5vh, 72px);
+  }
+
+  .figure__frame {
+    width: min(100%, 1100px);
+  }
+
+  .figure__stage {
+    width: min(
+      clamp(480px, 32vw, 860px),
+      calc(100% - 240px),
+      calc((100svh - 220px) * var(--fit, 1))
+    );
+  }
+
+  .hero .figure__stage {
+    width: min(
+      clamp(500px, 32vw, 860px),
+      calc((100svh - 188px) * 589 / 793),
+      calc(100% - 240px)
+    );
   }
 }
 
@@ -677,6 +710,15 @@ h2 {
     padding: 28px 0 12px;
   }
 
+  #contact .split__body {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  .contact-actions {
+    width: 100%;
+  }
+
   .figure__stage,
   .hero .figure__stage {
     width: min(210px, calc(100% - 168px));
@@ -700,6 +742,21 @@ h2 {
 
   .contact-actions {
     max-width: none;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 860px) {
+  .figure__stage,
+  .hero .figure__stage {
+    width: min(320px, calc(100% - 220px));
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5.2vw, 3.15rem);
+  }
+
+  h2 {
+    font-size: clamp(2.2rem, 4.4vw, 2.8rem);
   }
 }
 
