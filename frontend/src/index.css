@@ -818,8 +818,101 @@ h2 {
   }
 }
 
+.figure__layers {
+  transform-origin: 50% 80%;
+  transition: transform 480ms var(--ease-out);
+}
+
+#works .figure__layers.is-tilted {
+  transform: perspective(780px) rotateX(-16deg);
+}
+
+.motion-piece {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 0 0;
+  z-index: 3;
+}
+
+.motion-piece img {
+  width: 100%;
+  height: auto;
+}
+
+.motion-lift img {
+  animation: motion-lift 420ms var(--ease-out) both;
+}
+
+.motion-spread-left img {
+  animation: motion-spread-left 460ms var(--ease-out) both;
+}
+
+.motion-spread-right img {
+  animation: motion-spread-right 460ms var(--ease-out) both;
+}
+
+.motion-glint {
+  aspect-ratio: auto;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.15) 38%,
+    rgba(255, 255, 255, 0.92) 48%,
+    #fff 50%,
+    rgba(255, 255, 255, 0.92) 52%,
+    rgba(255, 255, 255, 0.15) 62%,
+    transparent 78%
+  );
+  background-size: 160% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: motion-glint 640ms var(--ease-out) both;
+}
+
+.motion-flap {
+  animation-duration: 700ms;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+@keyframes motion-lift {
+  0% { transform: translate3d(0, 0, 0); }
+  42% { transform: translate3d(0, -12px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-spread-left {
+  0% { transform: translate3d(0, 0, 0); }
+  45% { transform: translate3d(-14px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-spread-right {
+  0% { transform: translate3d(0, 0, 0); }
+  45% { transform: translate3d(14px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-glint {
+  from { background-position: 120% 0; }
+  to { background-position: -30% 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
   .btn:active { transform: none; }
+  .figure__layers,
+  #works .figure__layers.is-tilted {
+    transform: none;
+    transition: none;
+  }
+  .motion-piece { display: none; }
 }

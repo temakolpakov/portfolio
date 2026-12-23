@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Figure } from './components/Figure'
 import { Header } from './components/Header'
+import { Motion } from './components/Motion'
 import { ArrowDown, ArrowUpRight, MailIcon, TelegramIcon } from './components/Icons'
 import { assemblies } from './data/assembly'
 import { art, clients, contacts, skills, works } from './data/site'
@@ -13,6 +14,7 @@ export default function App() {
   return (
     <>
       <Header />
+      <Motion />
       <main>
         <div className="track" id="about">
           <section className="section hero">

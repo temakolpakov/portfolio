@@ -62,7 +62,7 @@ export function Figure({ assembly, alt, callouts }: FigureProps) {
     const nodes = [...stage.querySelectorAll<HTMLElement>('.figure__layer')]
     const labels = [...stage.querySelectorAll<HTMLElement>('.callout')]
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const target = () => (motion.matches ? 0 : scrollProgress(run, track))
+    const target = () => (motion.matches ? 1 : scrollProgress(run, track))
     let shown = target()
     let last = 0
     let request = 0
@@ -72,8 +72,9 @@ export function Figure({ assembly, alt, callouts }: FigureProps) {
       nodes.forEach((node, index) => {
         const [, x, y, scale, opacity] = frameAt(assembly.layers[index].frames, shown)
         node.style.transform = `translate3d(${x * unit}px, ${y * unit}px, 0) scale(${scale})`
-        node.style.opacity = String(opacity)
+        node.style.opacity = node.dataset.held === 'hide' ? '0' : String(opacity)
       })
+      stage.dataset.assembled = shown >= 0.995 ? '1' : '0'
       for (const label of labels) label.style.opacity = String(1 - clamp(shown / 0.3))
     }
 
@@ -99,12 +100,17 @@ export function Figure({ assembly, alt, callouts }: FigureProps) {
       schedule()
     })
     resize.observe(stage)
+    const held = new MutationObserver(() => draw())
+    for (const node of nodes) {
+      held.observe(node, { attributes: true, attributeFilter: ['data-held'] })
+    }
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     motion.addEventListener('change', schedule)
 
     return () => {
       resize.disconnect()
+      held.disconnect()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       motion.removeEventListener('change', schedule)
