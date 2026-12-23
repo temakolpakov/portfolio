@@ -1,4 +1,3 @@
-import heroCursor from '../assets/art/hero-cursor.png'
 import clientsFigures from '../assets/art/clients-figures.png'
 import worksStack from '../assets/art/works-stack.png'
 import skillsCode from '../assets/art/skills-code.png'
@@ -93,7 +92,6 @@ export const skills = [
 
 export const art = {
   hero: {
-    src: heroCursor,
     alt: 'Разобранный металлический курсор из четырёх слоёв: сайт, заявка и база',
   },
   clients: {

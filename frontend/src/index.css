@@ -285,6 +285,26 @@ h2 {
   height: auto;
 }
 
+.cursor-stack {
+  position: relative;
+  width: 100%;
+}
+
+.cursor-stack__sizer {
+  visibility: hidden;
+}
+
+.cursor-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero .callout {
+  z-index: 5;
+}
+
 #clients .figure__stage { --fit: 689 / 703; }
 #works .figure__stage { --fit: 733 / 669; }
 #skills .figure__stage { --fit: 677 / 715; }
@@ -764,4 +784,6 @@ h2 {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
   .btn:active { transform: none; }
+  .cursor-layer { transform: none !important; opacity: 1 !important; }
+  .hero .callout { opacity: 1 !important; }
 }

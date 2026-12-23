@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Figure } from './components/Figure'
+import { HeroCursor } from './components/HeroCursor'
 import { Header } from './components/Header'
 import { ArrowDown, ArrowUpRight, MailIcon, TelegramIcon } from './components/Icons'
 import { art, clients, contacts, skills, works } from './data/site'
@@ -34,8 +35,7 @@ export default function App() {
               </a>
             </div>
           </div>
-          <Figure
-            src={art.hero.src}
+          <HeroCursor
             alt={art.hero.alt}
             callouts={[
               { label: 'Сайт', side: 'left', top: '34%' },
