@@ -405,8 +405,7 @@ h2 {
 .client-list,
 .steps,
 .brand-list,
-.work-list,
-.work-packs {
+.work-list {
   list-style: none;
   margin: 0 0 28px;
   padding: 0;
@@ -419,16 +418,18 @@ h2 {
   margin-bottom: 28px;
 }
 
-.brand-list li,
-.work-list li,
-.work-pack li {
+.brand-list li {
   padding: 12px 0;
   border-top: 1px solid var(--line);
 }
 
+.work-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
 .brand-list li:nth-last-child(-n + 2),
-.work-list li:last-child,
-.work-pack li:last-child {
+.work-list li:last-child {
   border-bottom: 1px solid var(--line);
 }
 
@@ -437,37 +438,15 @@ h2 {
   font-weight: 700;
 }
 
-.work-list h3,
-.work-pack h3,
-.work-pack strong {
+.work-list h3 {
   font-size: 1.05rem;
   font-weight: 700;
 }
 
-.work-list p,
-.work-pack p {
+.work-list p {
   margin-top: 4px;
-  max-width: 46ch;
+  max-width: 52ch;
   color: var(--muted);
-}
-
-.work-packs {
-  margin-top: 8px;
-}
-
-.work-pack {
-  margin-top: 18px;
-}
-
-.work-pack h3 {
-  color: var(--orange);
-  margin-bottom: 4px;
-}
-
-.work-pack ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .client-list li {

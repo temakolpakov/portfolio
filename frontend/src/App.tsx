@@ -4,7 +4,7 @@ import { Header } from './components/Header'
 import { Motion } from './components/Motion'
 import { ArrowDown, ArrowUpRight, MailIcon, TelegramIcon } from './components/Icons'
 import { assemblies } from './data/assembly'
-import { art, clients, contacts, skills, workPacks, works } from './data/site'
+import { art, clients, contacts, skills, workGroups } from './data/site'
 
 export default function App() {
   const [skillId, setSkillId] = useState<string>(skills[0].id)
@@ -104,28 +104,13 @@ export default function App() {
             />
             <div className="split__body">
               <ol className="work-list">
-                {works.map((item) => (
-                  <li key={item.id}>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
+                {workGroups.map((group) => (
+                  <li key={group.id}>
+                    <h3>{group.title}</h3>
+                    <p>{group.text}</p>
                   </li>
                 ))}
               </ol>
-              <div className="work-packs">
-                {workPacks.map((pack) => (
-                  <section key={pack.id} className="work-pack">
-                    <h3>{pack.title}</h3>
-                    <ul>
-                      {pack.items.map((item) => (
-                        <li key={item.id}>
-                          <strong>{item.title}</strong>
-                          <p>{item.text}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </div>
             </div>
           </section>
         </div>
