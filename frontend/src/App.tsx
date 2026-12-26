@@ -20,10 +20,10 @@ export default function App() {
               <p className="kicker">[ Независимый программист ]</p>
               <h1>Разработка сайтов и приложений</h1>
               <p className="lead lead--desktop">
-                Соединяю ваши сервисы, чтобы заявки не приходилось переносить вручную.
+                Делаю сайты, ботов и сервисы: магазины, кабинеты и оплату.
               </p>
               <p className="lead lead--mobile">
-                Я программист. Соединяю ваши сервисы, чтобы заявки не приходилось переносить вручную.
+                Я программист. Делаю сайты, ботов и сервисы.
               </p>
               <div className="actions actions--desktop">
                 <a className="btn btn--primary" href="#contact">
@@ -41,7 +41,7 @@ export default function App() {
               alt={art.hero.alt}
               callouts={[
                 { label: 'Сайт', side: 'left', top: '34%' },
-                { label: 'Заявка', side: 'right', top: '26%' },
+                { label: 'Сервис', side: 'right', top: '26%' },
                 { label: 'База', side: 'left', top: '74%' },
               ]}
             />
@@ -97,9 +97,9 @@ export default function App() {
               assembly={assemblies.works}
               alt={art.works.alt}
               callouts={[
-                { label: 'Форма', side: 'left', top: '28%' },
-                { label: 'Чат', side: 'left', top: '70%' },
-                { label: 'Таблица', side: 'right', top: '56%' },
+                { label: 'Окно', side: 'left', top: '28%' },
+                { label: 'Список', side: 'left', top: '70%' },
+                { label: 'Кабинет', side: 'right', top: '56%' },
               ]}
             />
             <div className="split__body">
