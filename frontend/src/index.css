@@ -403,9 +403,70 @@ h2 {
 .callout--right span { order: 3; }
 
 .client-list,
-.steps {
+.steps,
+.brand-list,
+.work-list,
+.work-packs {
   list-style: none;
   margin: 0 0 28px;
+  padding: 0;
+}
+
+.brand-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  margin-bottom: 28px;
+}
+
+.brand-list li,
+.work-list li,
+.work-pack li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.brand-list li:nth-last-child(-n + 2),
+.work-list li:last-child,
+.work-pack li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-list li {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.work-list h3,
+.work-pack h3,
+.work-pack strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.work-list p,
+.work-pack p {
+  margin-top: 4px;
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.work-packs {
+  margin-top: 8px;
+}
+
+.work-pack {
+  margin-top: 18px;
+}
+
+.work-pack h3 {
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+
+.work-pack ul {
+  list-style: none;
+  margin: 0;
   padding: 0;
 }
 
@@ -540,6 +601,18 @@ h2 {
 @media (min-width: 861px) {
   .track .section {
     min-height: calc(100svh - var(--header));
+  }
+
+  #clients .section,
+  #works .section {
+    min-height: calc(100svh - var(--header));
+    height: auto;
+  }
+
+  #works .split .figure-run {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header) + 12px);
   }
 
   .split {
@@ -793,6 +866,11 @@ h2 {
   .track .section {
     position: sticky;
     top: var(--header);
+  }
+
+  #clients.track .section,
+  #works.track .section {
+    position: relative;
   }
 }
 

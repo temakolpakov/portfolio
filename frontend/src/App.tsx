@@ -4,12 +4,10 @@ import { Header } from './components/Header'
 import { Motion } from './components/Motion'
 import { ArrowDown, ArrowUpRight, MailIcon, TelegramIcon } from './components/Icons'
 import { assemblies } from './data/assembly'
-import { art, clients, contacts, skills, works } from './data/site'
+import { art, clients, contacts, skills, workPacks, works } from './data/site'
 
 export default function App() {
-  const [workId, setWorkId] = useState(works[0].id)
   const [skillId, setSkillId] = useState<string>(skills[0].id)
-  const currentWork = works.find((item) => item.id === workId) ?? works[0]
 
   return (
     <>
@@ -76,17 +74,11 @@ export default function App() {
               ]}
             />
             <div className="split__body">
-              <ol className="client-list">
+              <ul className="brand-list">
                 {clients.map((client) => (
-                  <li key={client.id}>
-                    <span>{client.id}</span>
-                    <div>
-                      <h3>{client.title}</h3>
-                      <p>{client.text}</p>
-                    </div>
-                  </li>
+                  <li key={client}>{client}</li>
                 ))}
-              </ol>
+              </ul>
               <a className="btn btn--ghost" href="#works">
                 Смотреть работы
                 <ArrowDown />
@@ -100,20 +92,6 @@ export default function App() {
             <div className="split__head">
               <p className="kicker">[ Примеры работ ]</p>
               <h2>Что делал</h2>
-              <div className="tabs" role="tablist" aria-label="Примеры работ">
-                {works.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={item.id === currentWork.id}
-                    className={item.id === currentWork.id ? 'is-active' : undefined}
-                    onClick={() => setWorkId(item.id)}
-                  >
-                    {item.tab}
-                  </button>
-                ))}
-              </div>
             </div>
             <Figure
               assembly={assemblies.works}
@@ -125,20 +103,29 @@ export default function App() {
               ]}
             />
             <div className="split__body">
-              <ol className="steps">
-                <li>
-                  <h3>Задача</h3>
-                  <p>{currentWork.task}</p>
-                </li>
-                <li>
-                  <h3>Работа</h3>
-                  <p>{currentWork.work}</p>
-                </li>
-                <li>
-                  <h3>Результат</h3>
-                  <p>{currentWork.result}</p>
-                </li>
+              <ol className="work-list">
+                {works.map((item) => (
+                  <li key={item.id}>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </li>
+                ))}
               </ol>
+              <div className="work-packs">
+                {workPacks.map((pack) => (
+                  <section key={pack.id} className="work-pack">
+                    <h3>{pack.title}</h3>
+                    <ul>
+                      {pack.items.map((item) => (
+                        <li key={item.id}>
+                          <strong>{item.title}</strong>
+                          <p>{item.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
             </div>
           </section>
         </div>
