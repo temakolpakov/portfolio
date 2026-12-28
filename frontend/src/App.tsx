@@ -71,26 +71,6 @@ export default function App() {
           </section>
         </div>
 
-        <div className="track" id="works">
-          <section className="section split">
-            <div className="split__head">
-              <p className="kicker">[ Примеры работ ]</p>
-              <h2>Что делал</h2>
-            </div>
-            <Figure assembly={assemblies.works} alt={art.works.alt} />
-            <div className="split__body">
-              <ol className="work-list">
-                {workGroups.map((group) => (
-                  <li key={group.id}>
-                    <h3>{group.title}</h3>
-                    <p>{group.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
-        </div>
-
         <div className="track" id="skills">
           <section className="section split">
             <div className="split__head">
@@ -119,6 +99,26 @@ export default function App() {
                   )
                 })}
               </div>
+            </div>
+          </section>
+        </div>
+
+        <div className="track" id="works">
+          <section className="section split">
+            <div className="split__head">
+              <p className="kicker">[ Примеры работ ]</p>
+              <h2>Что делал</h2>
+            </div>
+            <Figure assembly={assemblies.works} alt={art.works.alt} />
+            <div className="split__body">
+              <ol className="work-list">
+                {workGroups.map((group) => (
+                  <li key={group.id}>
+                    <h3>{group.title}</h3>
+                    <p>{group.text}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </section>
         </div>
