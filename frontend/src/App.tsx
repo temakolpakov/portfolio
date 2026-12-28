@@ -107,7 +107,7 @@ export default function App() {
           <section className="section split">
             <div className="split__head">
               <p className="kicker">[ Примеры работ ]</p>
-              <h2>Что делал</h2>
+              <h2>Что уже разрабатывал</h2>
             </div>
             <Figure assembly={assemblies.works} alt={art.works.alt} />
             <div className="split__body">
