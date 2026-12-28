@@ -487,24 +487,8 @@ h2 {
 }
 
 @media (min-width: 861px) {
-  .track .section {
-    min-height: calc(100svh - var(--header));
-  }
-
-  #clients .section {
-    min-height: 0;
-    height: auto;
-  }
-
-  #works .section {
-    min-height: calc(100svh - var(--header));
-    height: auto;
-  }
-
   #works .split .figure-run {
     align-self: start;
-    position: sticky;
-    top: calc(var(--header) + 12px);
   }
 
   .split {
@@ -739,11 +723,11 @@ h2 {
   }
 }
 
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .track::after {
     content: '';
     display: block;
-    height: 60svh;
+    height: 100svh;
   }
 
   .track .section {
@@ -751,37 +735,18 @@ h2 {
     top: var(--header);
   }
 
-  #clients.track .section,
-  #works.track .section {
-    position: relative;
+  #about .section {
+    min-height: calc(100svh - var(--header));
   }
 
-  #clients.track::after {
-    content: none;
-    display: none;
-    height: 0;
+  #about.track::after {
+    height: 60svh;
   }
 }
 
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
-  .split .figure-run::after {
-    content: '';
-    display: block;
-    height: 110px;
-  }
-
-  /* The page ends here: leave room for the figure to be seen apart before it assembles. */
-  #contact .figure-run::after {
-    display: none;
-  }
-
-  #contact .section {
-    min-height: calc(100svh - var(--header) - 140px);
-  }
-
-  .figure-run .figure {
-    position: sticky;
-    top: var(--header);
+  .track::after {
+    height: 100svh;
   }
 }
 

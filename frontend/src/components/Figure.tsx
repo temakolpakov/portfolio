@@ -7,7 +7,7 @@ type FigureProps = {
 }
 
 /** Part of the scroll distance used for assembly; the rest holds the finished frame. */
-const ASSEMBLY_SHARE = 0.86
+const ASSEMBLY_SHARE = 0.68
 const SMOOTHING_MS = 80
 /** Scroll distance for a section that the end of the page keeps from reaching the header. */
 const LAST_SECTION_DISTANCE = 200
