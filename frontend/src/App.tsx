@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Figure } from './components/Figure'
+import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Motion } from './components/Motion'
 import { ArrowDown, ArrowUpRight, MailIcon, TelegramIcon } from './components/Icons'
@@ -42,27 +43,6 @@ export default function App() {
                 Обсудить задачу
                 <ArrowUpRight />
               </a>
-              <a className="btn btn--ghost" href="#works">
-                Смотреть работы
-                <ArrowDown />
-              </a>
-            </div>
-          </section>
-        </div>
-
-        <div className="track" id="clients">
-          <section className="section split">
-            <div className="split__head">
-              <p className="kicker">[ Клиенты ]</p>
-              <h2>С кем работал</h2>
-            </div>
-            <Figure assembly={assemblies.clients} alt={art.clients.alt} />
-            <div className="split__body">
-              <ul className="brand-list">
-                {clients.map((client) => (
-                  <li key={client}>{client}</li>
-                ))}
-              </ul>
               <a className="btn btn--ghost" href="#works">
                 Смотреть работы
                 <ArrowDown />
@@ -123,6 +103,27 @@ export default function App() {
           </section>
         </div>
 
+        <div className="track" id="clients">
+          <section className="section split">
+            <div className="split__head">
+              <p className="kicker">[ Клиенты ]</p>
+              <h2>С кем работал</h2>
+            </div>
+            <Figure assembly={assemblies.clients} alt={art.clients.alt} />
+            <div className="split__body">
+              <ul className="brand-list">
+                {clients.map((client) => (
+                  <li key={client}>{client}</li>
+                ))}
+              </ul>
+              <a className="btn btn--ghost" href="#works">
+                Смотреть работы
+                <ArrowDown />
+              </a>
+            </div>
+          </section>
+        </div>
+
         <div className="track" id="contact">
           <section className="section split">
             <div className="split__head">
@@ -150,6 +151,7 @@ export default function App() {
           </section>
         </div>
       </main>
+      <Footer />
     </>
   )
 }
