@@ -7,9 +7,9 @@ export const contacts = {
 
 export const nav = [
   { href: '#skills', label: 'Услуги' },
-  { href: '#works', label: 'Работы' },
-  { href: '#about', label: 'Обо мне' },
-  { href: '#contact', label: 'Связаться' },
+  { href: '#works', label: 'Примеры работ' },
+  { href: '#clients', label: 'Клиенты' },
+  { href: '#contact', label: 'Контакты' },
 ] as const
 
 export const clients = [
