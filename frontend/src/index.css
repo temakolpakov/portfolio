@@ -311,97 +311,6 @@ h2 {
   max-width: 100%;
 }
 
-.figure__plus {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-}
-
-.figure__plus::before,
-.figure__plus::after {
-  content: '';
-  position: absolute;
-  background: #6d6d6d;
-}
-
-.figure__plus::before {
-  left: 5px;
-  top: 0;
-  width: 1px;
-  height: 12px;
-}
-
-.figure__plus::after {
-  top: 5px;
-  left: 0;
-  width: 12px;
-  height: 1px;
-}
-
-.figure__plus--tl { top: 8px; left: 8px; }
-.figure__plus--tr { top: 8px; right: 8px; }
-.figure__plus--bl { bottom: 8px; left: 8px; }
-.figure__plus--br { bottom: 8px; right: 8px; }
-
-.callout {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: #ececec;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.callout--left {
-  right: calc(100% + 8px);
-  left: auto;
-}
-
-.callout--left span { order: 1; }
-
-.callout--left::after {
-  content: '';
-  order: 2;
-  width: clamp(18px, 2.2vw, 40px);
-  height: 1px;
-  background: #8a8a8a;
-}
-
-.callout--left::before {
-  content: '';
-  order: 3;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
-.callout--right {
-  left: calc(100% + 8px);
-  right: auto;
-}
-
-.callout--right::before {
-  content: '';
-  order: 1;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
-.callout--right::after {
-  content: '';
-  order: 2;
-  width: clamp(18px, 2.2vw, 40px);
-  height: 1px;
-  background: #8a8a8a;
-}
-
-.callout--right span { order: 3; }
-
 .client-list,
 .steps,
 .brand-list,
@@ -582,7 +491,11 @@ h2 {
     min-height: calc(100svh - var(--header));
   }
 
-  #clients .section,
+  #clients .section {
+    min-height: 0;
+    height: auto;
+  }
+
   #works .section {
     min-height: calc(100svh - var(--header));
     height: auto;
@@ -800,15 +713,6 @@ h2 {
     margin-inline: auto;
   }
 
-  .callout {
-    font-size: 12px;
-  }
-
-  .callout--left::after,
-  .callout--right::after {
-    width: 16px;
-  }
-
   .tabs {
     gap: 16px;
     overflow-x: auto;
@@ -850,6 +754,12 @@ h2 {
   #clients.track .section,
   #works.track .section {
     position: relative;
+  }
+
+  #clients.track::after {
+    content: none;
+    display: none;
+    height: 0;
   }
 }
 

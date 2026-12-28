@@ -36,15 +36,7 @@ export default function App() {
                 </a>
               </div>
             </div>
-            <Figure
-              assembly={assemblies.hero}
-              alt={art.hero.alt}
-              callouts={[
-                { label: 'Сайт', side: 'left', top: '34%' },
-                { label: 'Сервис', side: 'right', top: '26%' },
-                { label: 'База', side: 'left', top: '74%' },
-              ]}
-            />
+            <Figure assembly={assemblies.hero} alt={art.hero.alt} />
             <div className="actions actions--mobile">
               <a className="btn btn--primary" href="#contact">
                 Обсудить задачу
@@ -64,15 +56,7 @@ export default function App() {
               <p className="kicker">[ Клиенты ]</p>
               <h2>С кем работал</h2>
             </div>
-            <Figure
-              assembly={assemblies.clients}
-              alt={art.clients.alt}
-              callouts={[
-                { label: '01', side: 'left', top: '48%' },
-                { label: '02', side: 'right', top: '14%' },
-                { label: '03', side: 'right', top: '54%' },
-              ]}
-            />
+            <Figure assembly={assemblies.clients} alt={art.clients.alt} />
             <div className="split__body">
               <ul className="brand-list">
                 {clients.map((client) => (
@@ -93,15 +77,7 @@ export default function App() {
               <p className="kicker">[ Примеры работ ]</p>
               <h2>Что делал</h2>
             </div>
-            <Figure
-              assembly={assemblies.works}
-              alt={art.works.alt}
-              callouts={[
-                { label: 'Окно', side: 'left', top: '28%' },
-                { label: 'Список', side: 'left', top: '70%' },
-                { label: 'Кабинет', side: 'right', top: '56%' },
-              ]}
-            />
+            <Figure assembly={assemblies.works} alt={art.works.alt} />
             <div className="split__body">
               <ol className="work-list">
                 {workGroups.map((group) => (
@@ -121,15 +97,7 @@ export default function App() {
               <p className="kicker">[ Услуги ]</p>
               <h2>Что умею</h2>
             </div>
-            <Figure
-              assembly={assemblies.skills}
-              alt={art.skills.alt}
-              callouts={[
-                { label: 'Вёрстка', side: 'left', top: '24%' },
-                { label: 'Данные', side: 'left', top: '76%' },
-                { label: 'Логика', side: 'right', top: '46%' },
-              ]}
-            />
+            <Figure assembly={assemblies.skills} alt={art.skills.alt} />
             <div className="split__body">
               <div className="skills">
                 {skills.map((skill) => {
@@ -164,14 +132,7 @@ export default function App() {
                 Расскажите, что хотите сделать. Если есть макет, пришлите ссылку.
               </p>
             </div>
-            <Figure
-              assembly={assemblies.contact}
-              alt={art.contact.alt}
-              callouts={[
-                { label: 'Почта', side: 'left', top: '20%' },
-                { label: 'Чат', side: 'right', top: '48%' },
-              ]}
-            />
+            <Figure assembly={assemblies.contact} alt={art.contact.alt} />
             <div className="split__body">
               <div className="contact-actions">
                 <a className="btn btn--primary btn--wide" href={contacts.telegramHref}>

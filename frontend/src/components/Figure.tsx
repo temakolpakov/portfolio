@@ -1,16 +1,9 @@
 import { useEffect, useRef } from 'react'
 import type { Assembly, Frame } from '../data/assembly'
 
-type Callout = {
-  label: string
-  side: 'left' | 'right'
-  top: string
-}
-
 type FigureProps = {
   assembly: Assembly
   alt: string
-  callouts: Callout[]
 }
 
 /** Part of the scroll distance used for assembly; the rest holds the finished frame. */
@@ -49,7 +42,7 @@ function scrollProgress(run: HTMLElement, track: HTMLElement) {
   return clamp(travelled / distance / ASSEMBLY_SHARE)
 }
 
-export function Figure({ assembly, alt, callouts }: FigureProps) {
+export function Figure({ assembly, alt }: FigureProps) {
   const runRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -60,7 +53,6 @@ export function Figure({ assembly, alt, callouts }: FigureProps) {
     if (!run || !stage || !track) return
 
     const nodes = [...stage.querySelectorAll<HTMLElement>('.figure__layer')]
-    const labels = [...stage.querySelectorAll<HTMLElement>('.callout')]
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const target = () => (motion.matches ? 1 : scrollProgress(run, track))
     let shown = target()
@@ -75,7 +67,6 @@ export function Figure({ assembly, alt, callouts }: FigureProps) {
         node.style.opacity = node.dataset.held === 'hide' ? '0' : String(opacity)
       })
       stage.dataset.assembled = shown >= 0.995 ? '1' : '0'
-      for (const label of labels) label.style.opacity = String(1 - clamp(shown / 0.3))
     }
 
     const tick = (now: number) => {
@@ -122,10 +113,6 @@ export function Figure({ assembly, alt, callouts }: FigureProps) {
     <div className="figure-run" ref={runRef}>
       <figure className="figure">
         <div className="figure__frame">
-          <span className="figure__plus figure__plus--tl" aria-hidden="true" />
-          <span className="figure__plus figure__plus--tr" aria-hidden="true" />
-          <span className="figure__plus figure__plus--bl" aria-hidden="true" />
-          <span className="figure__plus figure__plus--br" aria-hidden="true" />
           <div className="figure__stage" ref={stageRef}>
             <div
               className="figure__layers"
@@ -148,15 +135,6 @@ export function Figure({ assembly, alt, callouts }: FigureProps) {
                 />
               ))}
             </div>
-            {callouts.map((callout) => (
-              <figcaption
-                key={callout.label}
-                className={`callout callout--${callout.side}`}
-                style={{ top: callout.top }}
-              >
-                <span>{callout.label}</span>
-              </figcaption>
-            ))}
           </div>
         </div>
       </figure>
